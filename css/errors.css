@@ -1,0 +1,21 @@
+.signal{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse 62% 115% at 81% 55%,#0c558b,transparent 80%),var(--navy);color:white;border-radius:20px;margin-block:clamp(25px,4vw,68px);min-height:450px}
+.signal-copy{padding:clamp(32px,4.5vw,68px) 0 clamp(32px,4.5vw,68px) clamp(32px,4.5vw,68px)}
+.signal-copy>span{font-size:18px;color:#ace0ff}
+.signal h1{margin-block:14px 18px;font-size:clamp(36px,3.3vw,56px)}
+.signal p{max-width:56ch;font-size:clamp(16px,1.25vw,19px);line-height:1.6;color:#ebf5ff}
+.signal .actions{display:flex;margin-block:30px 22px}
+.signal .button{color:var(--navy);background:#fff}
+.signal .pale{background:#134375;color:white;border:1px solid #8dbee1}
+.signal .button:hover{background:#b6eaff;color:var(--navy)}
+.signal-home{display:inline-block;text-decoration:underline;text-underline-offset:5px;color:#d0edff;padding:8px 0}
+.radar{width:100%;height:auto;align-self:center;justify-self:end;margin-right:5%}
+@media(max-width:800px){
+ .signal{grid-template-columns:1fr;background:radial-gradient(ellipse at 50% 14%,#0c578e,transparent 56%),var(--navy);min-height:0}
+ .radar{grid-row:1;width:min(56%,255px);justify-self:center;margin:18px 0 0}
+ .signal-copy{padding:18px clamp(16px,4.4vw,35px) 26px;text-align:center}
+ .signal-copy>span{display:none}
+ .signal h1{font-size:clamp(28px,6vw,39px);margin-top:0}
+ .signal p{margin:auto}
+ .signal .actions{justify-content:center;margin-block:20px 12px}
+}
+@media(max-width:535px){.signal .button{width:100%;padding-inline:8px}}

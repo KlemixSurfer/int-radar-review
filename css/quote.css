@@ -1,0 +1,49 @@
+#quote{width:min(100%,660px);padding:26px 30px}
+#quote .panel-top{margin-bottom:4px}
+.quote-lead{color:#36536e;font-size:15px}
+#quote .lines:empty{display:none}
+#quote .lines+.more{gap:6px;font-size:14px;margin:8px 0 0;min-height:34px}
+#quote .more .icon{width:17px}
+#quote fieldset{margin:14px 0 0;padding:0;border:none;min-width:0}
+#quote legend{font-size:17px;font-weight:600;width:100%;padding:15px 0 0;border-top:1px solid var(--line)}
+.quote-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;margin-top:10px}
+.quote-grid label{margin:0;font-size:14px;font-weight:600;min-width:0}
+.quote-grid label:nth-child(n+3){grid-column:1/-1}
+#quote .quote-grid :is(textarea,input){display:block;padding:10px 12px;margin-top:4px;line-height:1.4;font-size:16px;min-height:44px;background:#fafcfe;min-width:0}
+#quote .quote-grid :is(textarea,input):focus{background:white}
+#quote .quote-grid :is(textarea,input)::placeholder{color:#5d7083;font-size:14px}
+.quote-trap{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important}
+.quote-help,.preview-note{font-size:13px;line-height:1.5;color:#496079;margin-top:6px}
+#quote .agree{display:flex;align-items:start;font-size:14px;gap:9px;font-weight:400;line-height:1.5;margin-top:14px;cursor:pointer}
+#quote .agree input{flex:none;accent-color:var(--navy);width:18px;height:18px;margin:2px 0}
+.quote-link,#consent-text a{display:inline;text-align:left;color:var(--blue);text-decoration:underline;text-underline-offset:3px;text-decoration-color:#8cb2cd}
+.quote-link.policy{display:inline-block;font-size:13px;margin:5px 0 0 27px}
+#quote .actions{display:flex;margin-top:20px;gap:9px}
+#quote .actions .button{font-size:14px;flex:1 0 auto;padding:10px 12px;gap:8px}
+#quote .actions .icon{width:17px;height:17px}
+#quote fieldset:disabled{opacity:.7}
+#quote [aria-invalid=true]{outline:2px solid #a03528;outline-offset:1px}
+#quote label .field-error{display:block;color:#942b23;font-size:13px;font-weight:500;margin-top:4px}
+#quote #feedback:not(:empty){font-size:14px;font-weight:600;line-height:1.5;margin-top:12px;color:var(--navy)}
+#quote #feedback[data-error=true]{color:#942b23}
+.preview-note{margin-top:14px}
+#consent-text{width:min(100%,650px)}
+#consent-text h2{font-size:22px}
+#consent-text p{font-size:15px;line-height:1.6;margin-bottom:16px}
+@media(max-width:650px){
+ #quote{padding:18px 17px}
+ #quote .actions{display:grid;grid-template-columns:1fr 1fr}
+ #send{grid-column:1/-1}
+ #quote .actions .button{padding:10px 4px;font-size:14px}
+ #quote .actions .icon{display:none}
+}
+@media(max-width:500px){
+ #quote .quote-grid{grid-template-columns:1fr}
+ #quote .panel-top h2{font-size:22px}
+ #quote .quote-link.policy{margin-left:0}
+ #quote .actions .button{font-size:13px}
+ #quote #send{font-size:15px}
+ #quote .agree .quote-link{display:inline;padding:0;line-height:inherit}
+}
+
+#quote #copy{grid-column:1/-1;width:100%}

@@ -1,0 +1,111 @@
+/* Оформление страницы сайта. Сетка и рисунки издания находятся в pdf-catalog. */
+@media screen {
+ .pdf-page {padding-bottom:60px}
+ .pdf-page .crumbs {padding-block:18px}
+ .pdf-heading,.pdf-actions,.pdf-help,.pdf-end {display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap}
+ .pdf-heading,.pdf-end {justify-content:space-between}
+ .pdf-heading h1 {font-size:clamp(32px,3.25vw,48px)}
+ .pdf-heading h1 span {color:var(--blue)}
+ .pdf-actions {gap:10px}
+ .pdf-actions [data-int-print-pages] {background:#e0f1ff;color:var(--navy)}
+ .pdf-actions [data-int-print-pages]:hover {background:var(--ice)}
+ .pdf-help {margin:12px 0 24px;color:var(--muted)}
+ .pdf-help>p {margin-right:auto}
+ .pdf-help summary {cursor:pointer;color:var(--blue);font-weight:600;padding-block:8px}
+ .pdf-help summary:hover {color:var(--navy)}
+ .pdf-help details[open] {flex-basis:100%}
+ .pdf-help details p {margin-top:6px;max-width:86ch;color:var(--text)}
+ .pdf-help .pdf-toc,.pdf-print-panel {display:none}
+ .pdf-end {margin-top:26px}
+ .int-v3 :is(h2,h3) {text-wrap:wrap}
+ .int-v3 {width:calc(100% + 24px);margin-inline:-12px}
+ .int-v3 .catalog-pages {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 0;padding:0;background:transparent}
+ .int-v3 .spread-frame {grid-column:1/-1;overflow:hidden;border-radius:12px;margin:0 auto;box-shadow:0 1px 4px #0329561c}
+ .int-v3 .spread-frame:first-of-type {grid-area:1/1;align-self:center;justify-self:start;margin-inline:12px 0}
+ .int-v3 .pdf-index {
+    grid-area:1/2;display:flex;flex-direction:column;
+    padding:clamp(24px,3.2vw,46px);margin:0 12px 0 24px;background:white;
+    border:1px solid var(--line);border-radius:12px;font-size:clamp(16px,1.23vw,18px);
+    font-family:"Open Sans",Arial,sans-serif
+ }
+ .int-v3 .pdf-index h2 {font-size:var(--heading);font-weight:600;margin-bottom:16px}
+ .int-v3 .pdf-index a {
+    display:flex;gap:20px;align-items:center;justify-content:space-between;flex:1;
+    min-height:40px;padding:5px 0;border-bottom:1px solid var(--line)
+ }
+ .int-v3 .pdf-index a:last-child {border-bottom:0}
+ .int-v3 .pdf-index a:hover {color:var(--blue)}
+ .int-v3 .pdf-index a:hover span {text-decoration:underline;text-underline-offset:4px}
+ .int-v3 .pdf-index b {font-weight:600;color:var(--blue);font-variant-numeric:tabular-nums;white-space:nowrap}
+ .int-v3 .int-page {scroll-margin-top:10px}
+
+ /* Страница, открываемая кнопками печати. */
+ .int-pdf-view .pdf-page {max-width:860px}
+ .int-pdf-view .pdf-actions,.int-pdf-view .pdf-help>p,.int-pdf-view .pdf-help .pdf-toc,.int-pdf-view .pdf-end,.int-pdf-view .int-v3 .catalog-pages {display:none}
+ .int-pdf-view .int-v3 {margin:0;width:100%}
+ .int-pdf-view .pdf-print-panel {
+    display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;background:var(--canvas);
+    padding:24px;border-radius:var(--corner);font:var(--body)/1.5 "Open Sans",Arial,sans-serif
+ }
+ .pdf-print-panel .int-print-status {flex-basis:100%;font-size:var(--body)}
+ .int-v3 .pdf-print-panel button {border-radius:var(--corner)}
+ .int-v3 .pdf-print-panel button:disabled {opacity:.7;cursor:wait}
+ .int-v3 .pdf-print-panel a {color:var(--blue);font-weight:600;text-decoration:underline;text-underline-offset:4px}
+}
+@media screen and (max-width:1200px) {
+ .pdf-actions .button {font-size:15px;padding-inline:16px}
+ .pdf-help {font-size:15px}
+ .int-v3 .pdf-index {padding:24px}
+}
+@media screen and (max-width:980px) {
+ .pdf-heading {gap:20px}
+ .pdf-help {margin:12px 0 18px;gap:5px 20px}
+ .pdf-help>p {flex-basis:100%}
+ .pdf-help .pdf-toc {display:inline-flex;min-height:40px;font-size:15px}
+ .int-v3 {width:100%;margin:0}
+ .int-v3 .pdf-index {display:none}
+ .int-v3 .catalog-pages,.int-v3 .int-spread {display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+ .int-v3 .spread-frame,.int-v3 .spread-frame:first-of-type {box-shadow:none;overflow:visible;border-radius:0;margin:0}
+ .int-v3 .int-spread {background:transparent}
+ .int-v3 .int-page {border-radius:12px;box-shadow:0 1px 4px #0329561c}
+ .int-v3 .back {display:block}
+ .int-v3 .back-contact {margin-top:24px;gap:8px}
+ .int-v3 .back-contact a {font-size:23px}
+ .int-v3 .back-contact a:first-child {font-size:30px}
+ .int-v3 .company .brand-cloud {display:flex;flex-wrap:wrap}
+ .int-v3 #int-page-9 .brand-gallery .pub-photo img {width:100%;margin-left:0}
+ .int-v3 .cover .qr-link {bottom:auto}
+ .int-v3 .clinical-scene {height:auto;display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:8px;align-items:center}
+ .int-v3 .clinical-scene>img {width:100%;height:auto;max-height:280px}
+ .int-v3 .clinical-inset {position:static;width:100%;padding:0}
+ .int-v3 .clinical-inset img {height:auto;max-height:168px;margin:0 auto}
+ .int-v3 :is(.surgery,.diagnostic,.clinical,.ultrasound,.dicom) :is(.page-header,h2) {
+    margin-inline:-22px;padding:12px 22px;color:white;background:var(--navy)
+ }
+ .int-v3 :is(.surgery,.diagnostic,.clinical,.ultrasound,.dicom) .page-header {margin-block:-24px 0}
+}
+@media screen and (max-width:620px) {
+ .pdf-page {padding-bottom:36px}
+ .pdf-heading h1 {font-size:clamp(24px,6.55vw,32px)}
+ .pdf-heading {gap:16px}
+ .pdf-actions {display:grid;width:100%;grid-template-columns:1fr 1.25fr}
+ .pdf-actions .button {font-size:14px;gap:8px;padding:10px;text-align:left}
+ .pdf-end {flex-direction:column;align-items:flex-start;gap:20px}
+ .int-pdf-view .pdf-print-panel {padding:18px}
+}
+@media screen and (max-width:460px) {
+ .pdf-actions {grid-template-columns:1fr}
+ .pdf-actions .button {min-height:44px}
+ .int-v3 .brand-sign img {width:68px;height:68px}
+ .int-v3 .brand-sign strong {font-size:clamp(24px,7vw,31px)}
+ .int-v3 .back-copy h2,.int-v3 .cover h2,.int-v3 .int-page h2 {font-size:clamp(24px,7vw,31px)}
+ .int-v3 .pub-pair {grid-template-columns:82px minmax(0,1fr);gap:10px}
+ .int-v3 .pub-pair h3,.int-v3 .direction-list h3 {font-size:clamp(17px,4.8vw,20px)}
+ .int-v3 .pair-photos {width:82px}
+ .int-v3 .direction-photo {width:82px}
+ .int-v3 .pair-photos.recorder .device {width:82px}
+ .int-v3 .surgery .facts {display:grid}
+}
+@media print {
+ body > :not(main),.pdf-page > :not(#int-catalog-v3),.int-v3 .pdf-index,.int-v3 .pdf-print-panel {display:none!important}
+}

@@ -1,0 +1,15 @@
+.section-page{padding-bottom:64px}
+.section-page h1{font-size:clamp(29px,3.25vw,46px);max-width:42ch;text-wrap:pretty}
+.section-summary,.section-page>nav:not(.crumbs){display:flex;align-items:center;justify-content:space-between;gap:18px 32px;flex-wrap:wrap;margin:20px 0 32px}
+.section-summary>p{max-width:72ch;color:var(--text);line-height:1.65}
+.section-page .actions{gap:16px 24px}
+.section-page>nav:not(.crumbs){padding:18px 22px;border-radius:12px;background:#e3f0fc;justify-content:flex-start}
+.section-items{margin-bottom:42px}
+.section-items h2{margin-bottom:22px;font-size:clamp(23px,2vw,30px)}
+.section-items h2 small{font-size:17px;color:var(--muted);font-weight:400}
+@media(max-width:760px){
+ .section-page>nav:not(.crumbs){gap:4px 14px;padding:10px 14px}
+ .section-page>nav:not(.crumbs) a{min-height:40px;min-width:40px}
+ .section-page .actions .more{min-height:40px}
+}
+@media(max-width:640px){.section-page h1{overflow-wrap:anywhere}}

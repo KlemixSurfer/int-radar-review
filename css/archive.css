@@ -1,0 +1,35 @@
+.archive-flag{position:absolute;top:12px;left:12px;display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid #cad9e8;border-radius:7px;background:#f1f6fb;color:#294767;font-size:14px;font-weight:600;line-height:1.35;pointer-events:none}
+.archive-flag .icon{width:16px;height:16px}
+.archive-note{margin:0 0 28px;display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:6%;padding:24px 30px;border-radius:14px;background:var(--navy);color:white}
+.archive-note strong{display:flex;gap:10px;align-items:center;font-weight:600;font-size:var(--subhead)}
+.archive-note p{margin-top:6px;max-width:54ch;color:#d9eeff}
+.archive-note b{display:block;font-size:14px;color:var(--ice);font-weight:500;margin-bottom:6px}
+.successors{display:flex;flex-wrap:wrap;gap:12px}
+.successor{display:inline-flex;align-items:center;justify-content:flex-start;gap:14px;color:var(--navy);font-weight:600;background:white;border-radius:9px;min-height:48px;padding:6px 16px}
+.successor img{object-fit:contain;mix-blend-mode:multiply}
+.successor:hover,.successor:focus-visible{background:#e6f5ff;text-decoration:underline;text-underline-offset:4px}
+.edition-row,.edition-row nav,.edition,.edition label{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.edition-row{justify-content:space-between;margin:16px 0 22px}
+.edition-row nav{font-size:15px;gap:24px}
+.edition{border:0;min-width:0;padding:0;margin:0;gap:4px;border-radius:10px;background:#e5eef7}
+.edition legend{position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%)}
+.edition label{cursor:pointer;padding:10px 16px;gap:0;min-height:44px;font-size:15px;border-radius:9px;position:relative}
+.edition label:hover{background:#d6e8fa}
+.edition input{position:absolute;opacity:0;width:1px;height:1px}
+.edition label:has(:checked){background:var(--navy);color:#fff}
+.edition label:has(:focus-visible){outline:3px solid var(--blue);outline-offset:2px}
+@media(max-width:840px){
+ .archive-note{grid-template-columns:1fr;gap:16px;padding:20px}
+ .successor{padding:6px 12px;font-size:15px;gap:8px}
+ .successor img{width:64px;height:42px}
+ .edition-row nav{justify-content:space-between;width:100%;gap:10px}
+}
+@media(max-width:510px){
+ .edition{width:100%;gap:0;justify-content:space-between}
+ .edition label{justify-content:center;padding:8px 5px;font-size:clamp(13px,3.7vw,15px);flex:auto}
+ .edition-row nav{font-size:14px}
+ .archive-note{font-size:14px}
+}
+
+@media(max-width:590px){.item .archive-flag{display:none}}
+@media(min-width:761px){.grid.list .archive-flag{display:none}}

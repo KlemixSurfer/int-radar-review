@@ -1,0 +1,66 @@
+/* Shared equipment directory, with two arrangements for the review. */
+.categories{--rule:1px solid #d5e1ed}
+.categories a{color:#324f6c;text-underline-offset:4px}
+.categories a:hover,.categories a[aria-current=true],.cat-heading a,.cat-groups .current-group h3 a{color:var(--blue);text-decoration:underline;text-decoration-thickness:1px}
+.categories a[aria-current=true]{font-weight:600}
+.cat-groups{display:grid;grid-template-columns:1.18fr 1fr 1.12fr .9fr;column-gap:clamp(18px,2vw,32px)}
+.cat-groups>div{display:flex;flex-direction:column;align-items:start;min-width:0}
+.cat-groups h3{font-size:var(--subhead);width:100%;margin-bottom:7px}
+.cat-groups h3 a{color:var(--navy);display:block}
+.cat-groups>div>a{display:flex;align-items:center;min-height:32px;padding:4px 0;line-height:1.4}
+.directory-catalog,.directory-rail{margin:14px 0 24px;font-size:var(--body)}
+.directory-catalog{background:white;border:1px solid #d5e1ed;border-radius:14px;padding:16px clamp(16px,1.7vw,24px) 0}
+.directory-catalog .cat-groups>div>a:not(:hover,:focus-visible,[aria-current]){color:#203d5c}
+.directory-catalog .cat-groups>div>a{line-height:1.35}
+.directory-rail{border-bottom:var(--rule);font-size:var(--small)}
+.cat-heading{display:flex;align-items:center;gap:24px;padding-bottom:12px;border-bottom:var(--rule)}
+.cat-heading h2{font-size:var(--subhead)}
+.directory-catalog .cat-groups{padding:17px 0 18px}
+.directory-catalog .cat-groups h3{font-size:18px;margin-bottom:6px}
+.directory-catalog .cat-groups>div>a{min-height:28px}
+.directory-catalog .cat-groups>div+div{border-left:var(--rule);padding-left:clamp(12px,1.7vw,26px)}
+.rail-links,.rail-links a,.directory-rail .cat-groups,.directory-rail .cat-groups>div{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px}
+.rail-links{justify-content:space-between;gap:0;background:white;border-radius:12px;border:1px solid var(--line)}
+.rail-links a{justify-content:center;flex:1 0 auto;gap:12px;padding:8px 14px;height:78px;font-weight:550;color:var(--navy);font-size:var(--body);border-radius:10px}
+.rail-links a:hover,.rail-links a[aria-current],.directory-rail:has([data-group=monitors].current-group) .rail-links [data-cat=monitors],
+.directory-rail:has([data-group=ultrasound].current-group) .rail-links [data-cat=ultrasound],
+.directory-rail:has([data-group=radiology].current-group) .rail-links [data-cat=radiology],
+.directory-rail:has([data-group=video].current-group) .rail-links [data-cat=video]{background:#e0effd;text-decoration:none}
+.rail-links img{height:52px;width:64px;object-fit:contain;mix-blend-mode:multiply}
+.directory-rail .cat-groups{padding:13px 0;gap:4px 24px}
+.directory-rail .cat-groups>div{flex-direction:row;gap:4px 24px}
+.directory-rail:has(.rail-links [data-cat=all][aria-current]) .cat-groups,
+.directory-rail .cat-groups:has(.current-group)>div:not(.current-group),
+.directory-rail:has(.rail-links [aria-current][data-cat=monitors]) [data-group]:not([data-group=monitors]),
+.directory-rail:has(.rail-links [aria-current][data-cat=ultrasound]) [data-group]:not([data-group=ultrasound]),
+.directory-rail:has(.rail-links [aria-current][data-cat=radiology]) [data-group]:not([data-group=radiology]),
+.directory-rail:has(.rail-links [aria-current][data-cat=video]) [data-group]:not([data-group=video]){display:none}
+@media(max-width:1120px){
+ .categories{font-size:14px}
+ .directory-catalog .cat-groups h3{font-size:16px}
+ .cat-groups h3{font-size:16px}
+ .rail-links a{gap:6px;font-size:14px;padding-inline:8px}
+ .rail-links img{width:44px}
+}
+@media(max-width:940px){
+ .cat-groups{grid-template-columns:1.15fr .97fr 1.04fr 1.04fr;column-gap:13px}
+ .rail-links a{flex-direction:column;height:92px}
+ .rail-links img{width:66px;height:46px}
+}
+@media(max-width:760px){
+ .cat-groups{grid-template-columns:1fr 1fr;gap:20px 15px}
+ .directory-catalog .cat-groups>div>a,.directory-rail .cat-groups>div>a{padding-block:6px;min-height:36px}
+ .cat-groups h3 a{padding-block:5px}
+ .directory-catalog .cat-groups>div+div{border-left:0;padding-left:0}
+ .directory-catalog .cat-groups>div:nth-child(n+3){border-top:var(--rule);padding-top:15px}
+ .cat-groups h3{margin-bottom:4px}
+ .directory-catalog{padding:12px 13px 0}
+ .cat-heading{justify-content:space-between}
+ .directory-rail .cat-groups,.directory-rail .cat-groups>div{gap:0 14px}
+ .rail-links{display:grid;grid-template-columns:1fr 1fr;padding:4px}
+ .rail-links a:first-child{grid-column:1/-1;height:40px}
+ .rail-links a{height:78px;gap:4px;padding:4px 0}
+ .rail-links img{height:40px}
+}
+@media(max-width:390px){.cat-groups h3,.directory-catalog .cat-groups h3{font-size:14px}.cat-groups{column-gap:10px}}
+

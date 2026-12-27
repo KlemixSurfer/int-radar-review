@@ -1,0 +1,264 @@
+/* About, service and contacts use the same typography and grid as the catalog. */
+.info{--space:clamp(40px,5.2vw,76px);--lead:clamp(17px,1.4vw,21px);overflow-wrap:anywhere}
+.info-intro{
+ --copy-limit:min(46vw,max(363px,21.8 * var(--lead)));
+ --copy-start:max(var(--gutter),(100% - var(--width)) / 2);
+ position:relative;isolation:isolate;overflow:hidden;background:var(--navy);color:white
+}
+.info-intro .crumbs,.info-intro .crumbs span{color:var(--ice)}
+.info-intro .crumbs a:after{border-color:currentColor}
+.info-intro .crumbs a:hover{color:white}
+.info-photo{position:absolute;z-index:-2;right:0;width:56%;height:100%;object-fit:cover;mask-image:linear-gradient(90deg,transparent,#000 49%)}
+.stand-intro{--copy-limit:min(38.5vw,max(446px,25 * var(--lead)))}
+/* Let the 3:2 photo size itself from the banner height and stay flush right. */
+.stand-intro .info-photo{width:auto;max-width:none;object-fit:contain;object-position:right center;mask-image:linear-gradient(90deg,transparent,#000 18%)}
+.stand-intro .container{min-height:min(100vw / 3,740px);display:flex;flex-direction:column}
+.stand-intro .info-copy{flex:1;display:flex;flex-direction:column;justify-content:center}
+@media(min-width:761px) and (max-width:1180px){
+ .stand-intro .crumbs{padding-block:12px}
+ .stand-intro .info-copy{padding-block:4px 18px}
+ .stand-intro .info-copy p{margin-top:12px;font-size:16px}
+ .stand-intro .info-copy .actions{margin-top:16px;gap:8px 14px;font-size:14px}
+ .stand-intro .button{padding-inline:15px}
+}
+.info-rings{position:absolute;z-index:-1;pointer-events:none;left:58%;width:min(54vw,850px);max-width:none;top:56%;transform:translate(-23%,-50%);color:var(--ice);opacity:.68}
+/* The outer circle starts 30 units inside the 620-unit SVG canvas. */
+.info-intro .info-rings{left:calc(var(--copy-start) + var(--copy-limit) + 16px);top:53%;transform:translate(-4.8%,-50%);opacity:.76;mask-image:linear-gradient(to right,#000 18%,transparent 47%)}
+.info-copy{width:var(--copy-limit);padding-block:clamp(18px,2.45vw,40px) var(--space)}
+.info-copy p{color:#e3eef8;font-size:var(--lead);margin-top:21px;max-width:29em}
+.info-intro .actions,.dealer-story .actions{margin-top:28px;gap:16px 24px}
+.info-intro .button{background:white;color:var(--navy)}
+.info-intro .button:hover{background:var(--ice)}
+.info-intro .secondary:hover{color:var(--ice)}
+.info-pair,.dealer-story>.container{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr);gap:6vw;padding-block:var(--space)}
+.info-pair p,.dealer-story p,.certificates>p{font-size:clamp(16px,1.2vw,18px);line-height:1.65;color:var(--text);max-width:65ch;margin-top:16px}
+.info-pair p+.more,.info-pair p+.button{margin-top:20px}
+.info-pair .more:hover,.info-phones a:hover,.info-quick a:hover,.certificates .more:hover{text-decoration-color:currentColor;color:var(--blue)}
+
+/* The equipment image uses the same isolated product photos as the catalog. */
+.info:has(.dealer-story),.info:has(.certificates){background:white}
+.dealer-story>.container{align-items:center;grid-template-columns:1fr 1fr}
+.equipment-study{
+ position:relative;isolation:isolate;aspect-ratio:1.42;max-width:615px;width:100%;justify-self:center;
+ pointer-events:none;container-type:inline-size
+}
+.device-rings{
+ position:absolute;top:50%;left:50%;width:82%;transform:translate(-50%,-50%);
+ color:#aed1ef;z-index:-1
+}
+/* Product shadows sit below the cutouts. Percentage positions scale as a group. */
+.equipment-study span{position:absolute;left:var(--x);top:var(--y);width:var(--w)}
+.equipment-study span:before{
+ content:"";position:absolute;z-index:-1;left:8%;width:84%;top:var(--floor);height:var(--depth,20%);
+ transform:translateY(-35%);background:radial-gradient(ellipse,#16456f2e,transparent 69%)
+}
+.dealer-device{width:100%;height:auto;display:block}
+.place-display{--floor:82.5%;--depth:7%;z-index:1;filter:drop-shadow(0 1.2cqw 1.4cqw #082f551a)}
+.study-orbit .dealer-display,.study-studio .dealer-display{clip-path:polygon(9.7% 16%,90.3% 16%,90.95% 16.5%,91.05% 17.3%,91.05% 66.25%,90.7% 67.1%,90.1% 67.5%,55.25% 67.5%,55.25% 78%,58.1% 78.7%,68% 79.15%,69.4% 79.65%,70.95% 82.15%,70.6% 82.75%,29.5% 82.75%,28.95% 82.2%,30.6% 79.65%,32.2% 79.15%,41.7% 78.7%,45.2% 78%,45.2% 67.5%,9.95% 67.5%,9.2% 67.15%,8.85% 66.35%,8.85% 17.3%,9.1% 16.55%)}
+.place-printer{--floor:89%;--depth:22%}
+.dealer-printer{clip-path:polygon(9.3% 28.4%,11% 26%,35.4% 12.4%,89.5% 14%,91.5% 15.5%,91.5% 63%,76.8% 86.2%,75% 87%,11% 81.6%,9% 80.5%,8.6% 62%)}
+.place-recorder{--floor:80%;--depth:18%}
+.dealer-recorder{clip-path:polygon(6% 68%,9.1% 39.2%,35% 31%,91.4% 33.4%,93.9% 34.4%,93.7% 65.5%,72% 79%,7.2% 73.7%)}
+.study-orbit .dealer-recorder{clip-path:polygon(1.5% 20.4%,58% 15.7%,63% 16.2%,94.7% 25.6%,99% 61.7%,97.6% 68.9%,12% 78%,10% 75%,2.4% 57.6%)}
+.place-paper{--floor:88%;--depth:16%;z-index:2}
+.dealer-paper{clip-path:polygon(1% 46%,2.9% 31%,53% 34%,55% 43%,64% 39%,64.3% 27%,66.3% 21%,69.6% 16.3%,72.2% 16%,97.7% 35.3%,99.5% 38.5%,99% 43%,96.4% 49%,59% 88.6%,46% 88.6%,34.6% 78%,34.6% 63.9%,39% 59.4%,11% 54%)}
+.place-film{--floor:95%;--depth:20%;z-index:2}
+.study-orbit .place-printer{--x:75%;--y:-2.5%;--w:25%}
+.study-orbit .place-recorder{--x:1%;--y:-3%;--w:23%}
+.study-orbit .place-display{--x:17.5%;--y:5%;--w:65%}
+.study-orbit .place-paper{--x:72%;--y:66%;--w:28%}
+.study-orbit .place-film{--x:1%;--y:69%;--w:27%}
+
+.study-gallery .device-rings{width:78%;top:45%}
+.study-gallery .place-display{--x:24%;--y:5%;--w:52%;--floor:99%}
+.study-gallery .place-printer{--x:-1%;--y:47%;--w:24.5%;z-index:2}
+.study-gallery .place-recorder{--x:76.5%;--y:44%;--w:24.5%;z-index:2}
+.study-gallery .place-paper{--x:17%;--y:69%;--w:27%}
+.study-gallery .place-film{--x:56%;--y:69%;--w:27%}
+
+.study-studio .place-display{--x:14%;--y:-8%;--w:72%}
+.study-studio .place-printer{--x:1%;--y:45%;--w:30%;z-index:2}
+.study-studio .place-paper{--x:9%;--y:58%;--w:26%}
+.study-studio .place-dicom{--x:68%;--y:32%;--w:32%;--floor:86%;z-index:2}
+.dealer-dicom{clip-path:polygon(11.4% 29.4%,12.4% 25%,49% 18.9%,53% 18.9%,84% 25.8%,88% 31.1%,87.3% 36.9%,92.1% 47.6%,92.2% 49%,86.2% 52.6%,85.2% 69%,53% 86.4%,47% 86%,44% 82%,15% 64.8%)}
+.study-studio .place-film{--x:65%;--y:53%;--w:29%;--floor:78%}
+.study-studio .dealer-film{clip-path:polygon(8.2% 35.4%,9% 33.8%,39.4% 22.3%,48% 23.2%,92.5% 55.5%,91.5% 57.6%,53% 81%,50% 81%)}
+.study-studio .place-recorder{--x:34%;--y:62%;--w:32%;z-index:2}
+
+.supply,.workshop{background:#e9f3fc}
+.supply>.container{padding-block:calc(.85 * var(--space))}
+.supply ol{list-style:none;display:flex;padding:0;margin:36px 0 0}
+.supply li{flex:1;border-top:1px solid #94bbdd;position:relative;padding:28px 4% 0 0}
+.supply li:last-child{padding-right:0}
+.supply li:before,.info-services li:before{content:"";position:absolute;left:0;top:-6px;width:10px;height:10px;border-radius:50%;background:var(--navy);border:1px solid white;box-shadow:0 0 0 4px #afd5f6}
+.supply p{margin-top:10px;line-height:1.65;color:var(--text);max-width:37ch}
+
+/* Expandable lists retain all legacy model names. */
+.info-models details{border-bottom:1px solid var(--line)}
+.info-models summary{display:flex;align-items:center;gap:14px;padding:20px 5px 20px 0;cursor:pointer;list-style:none;font-size:clamp(18px,1.45vw,23px);letter-spacing:-.015em;font-weight:600;line-height:1.3}
+.info-models summary::-webkit-details-marker{display:none}
+.info-models summary small{display:block;font-size:15px;letter-spacing:0;color:var(--muted);margin-top:5px;font-weight:400}
+.info-models summary:hover,.info-models details[open] summary{color:var(--blue)}
+.info-models summary .icon{margin-left:auto}
+.info-models details[open] .icon{transform:rotate(45deg)}
+.equipment-table{table-layout:fixed;border-collapse:separate;border-spacing:0;width:100%;font-size:15px;line-height:1.45;margin:2px 0 18px;text-align:left;border:1px solid var(--line);border-radius:var(--corner);overflow:hidden}
+.equipment-table th,.equipment-table td{vertical-align:top;padding:14px}
+.equipment-table th{font-weight:600}
+.equipment-table thead th{background:var(--navy);color:white;font-size:14px;padding-block:10px}
+.equipment-table thead th:first-child{width:28%}
+.equipment-table tbody th{background:#eaf3fc;border-right:1px solid var(--line)}
+.equipment-table b{font-size:16px}
+.equipment-table th span{display:block;font-size:14px;font-weight:400;margin-top:3px;color:#365476;hyphens:auto}
+.equipment-table th span:first-letter{text-transform:uppercase}
+.equipment-table tr+tr>*{border-top:1px solid var(--line)}
+.equipment-table ul{padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,7.7em),1fr));gap:6px 12px}
+.equipment-table .wide{grid-column:1/-1}
+.info-models{min-width:0;container-type:inline-size}
+@container (max-width:520px){
+ .equipment-table{font-size:14px}
+ .equipment-table thead{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+ .equipment-table tbody,.equipment-table tr,.equipment-table th,.equipment-table td{display:block}
+ .equipment-table tbody th{padding:8px 12px;display:flex;align-items:baseline;gap:4px 12px;flex-wrap:wrap;border-right:0}
+ .equipment-table th span{margin:0}
+ .equipment-table tbody td{padding:12px;border-top:0}
+}
+.about-models img{width:clamp(60px,6vw,85px);height:58px;margin-right:6px;object-fit:contain}
+.about-models details:first-child summary{padding-top:0}
+.record-links{padding:6px 0 18px;display:flex;flex-wrap:wrap;gap:6px 16px}
+
+/* Service and engineering history */
+.quick-strip{border-bottom:1px solid var(--line)}
+.info-quick,.info-phones{display:flex;align-items:center;flex-wrap:wrap;gap:8px 22px;font-weight:600}
+.info-quick{justify-content:space-between;padding-block:22px;font-size:clamp(16px,1.22vw,19px)}
+.info-quick span{font-size:16px;color:var(--muted);font-weight:400}
+.info-quick a[href^=mailto]{display:inline-flex;align-items:center;gap:10px}
+.info-phones{font-size:clamp(17px,1.4vw,21px);margin-block:16px}
+.info-phones a{white-space:nowrap}
+.info-services{list-style:none;margin-top:28px;padding-left:5px;font-size:clamp(16px,1.34vw,20px);color:var(--text)}
+.info-services li{position:relative;border-left:1px solid #a5c6e3;padding:0 0 26px 24px;line-height:1.45}
+.info-services li:last-child{border-left-color:transparent;padding-bottom:0}
+.info-services li:before{left:-6px;top:.4em;box-shadow:0 0 0 3px #d5eafa}
+#services .info-models{margin-top:9px}
+.workshop dl{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:baseline}
+.workshop dt{font-size:clamp(26px,2.5vw,38px);font-weight:600;letter-spacing:-.04em;line-height:1;color:var(--blue)}
+.workshop dd{line-height:1.65;color:var(--text)}
+.repair-contact{background:var(--light)}
+.certificates{padding-block:var(--space)}
+.certificates>p{max-width:78ch;margin-bottom:32px}
+.record{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr);align-items:center;gap:6vw;border-top:1px solid var(--line);padding-block:22px}
+.record h3{font-size:clamp(21px,1.8vw,27px)}
+.record p{max-width:46ch;line-height:1.55;margin-top:8px;color:var(--text)}
+.scans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.scan{display:flex;flex-direction:column;align-items:center;gap:8px;margin:0;font-size:14px;color:var(--muted)}
+.scan-print{width:68px;height:96px;background:white center/contain no-repeat;box-shadow:0 2px 7px #0329561a,0 0 0 1px var(--line);user-select:none;-webkit-user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none}
+#docs-license .scan-print{width:72px}
+@media(max-width:1070px){
+ .info-photo{width:51%}
+ .info-quick{justify-content:flex-start;gap:12px 26px}
+ .info-pair,.record{gap:4vw}
+ .scan{font-size:13px}
+ .stand-intro{--copy-limit:min(39vw,400px)}
+}
+@media(min-width:761px) and (max-width:920px){
+ .stand-intro{--copy-limit:max(326px,39vw)}
+ .stand-intro .crumbs{padding-block:9px}
+ .stand-intro .info-copy{padding-block:2px 16px}
+ .stand-intro .info-copy .actions{margin-top:12px;gap:4px 14px}
+ .stand-intro .info-copy p{margin-top:10px}
+}
+@media(max-width:760px){
+ .info-copy{width:auto;padding-block:12px 30px}
+ .info-copy p{margin-top:16px}
+ .info-intro .actions,.dealer-story .actions{margin-top:22px;gap:10px 20px}
+ .info-intro{display:flex;flex-direction:column}
+ .stand-intro .info-photo{width:100%;height:auto;mask-image:linear-gradient(transparent,#000 7%)}
+ .stand-intro .info-copy{width:auto}
+ .info-photo{position:static;width:100%;height:clamp(165px,49vw,265px);order:1;mask-image:linear-gradient(transparent,#000 35%);margin-top:-6px}
+ .info-intro .info-rings{left:38%;top:auto;bottom:0;transform:translate(-10%,51%);width:min(115vw,575px);mask-image:linear-gradient(#000 9%,transparent 28%)}
+ .stand-intro .info-rings{width:145vw;opacity:.66}
+ .info-pair,.dealer-story>.container,.record{grid-template-columns:1fr;gap:30px}
+ .equipment-study{max-width:410px}
+ .supply ol{display:block;margin:24px 0 0 5px}
+ .supply li{border:none;border-left:1px solid #94bbdd;padding:0 0 24px 22px}
+ .supply li:last-child{border-color:transparent;padding-bottom:0}
+ .supply li:before{left:-6px;top:5px}
+ .supply p{max-width:none;margin-top:6px}
+ .info-models summary{padding-block:16px}
+ .info-quick{gap:6px 16px;padding-block:15px}
+ .info-quick a,.info-phones a{min-height:36px;display:inline-flex;align-items:center}
+ .info-services li{padding-bottom:18px}
+ .record{gap:20px;padding-block:24px}
+ .record p{max-width:none}
+ .scans{gap:8px;max-width:490px}
+ .workshop dl{gap:16px}
+}
+@media(max-width:520px){
+ .info-intro .actions,.dealer-story .actions{font-size:15px;column-gap:15px}
+ .info-quick,.info-phones{row-gap:3px}
+ .info-quick span{margin-block:6px}
+ .info-models summary{gap:8px}
+ .info-models summary small{font-size:14px}
+ .about-models img{width:47px;height:42px}
+ .scan{font-size:12px}
+}
+
+@media(max-width:1180px){
+ .workshop dl{grid-template-columns:max-content minmax(0,1fr);align-items:baseline;column-gap:clamp(14px,2vw,22px)}
+ .workshop dt{white-space:nowrap;overflow-wrap:normal;font-variant-numeric:tabular-nums;letter-spacing:-.025em}
+ .workshop dd{min-width:0;text-align:left;font-weight:400;font-size:16px;line-height:1.56;overflow-wrap:break-word}
+ .workshop dd .more{display:inline}
+}
+@media(max-width:760px){
+ .info{--space:32px;overflow-wrap:break-word}
+ .info-copy{padding-block:6px 24px}
+ .info-copy h1{font-size:clamp(28px,7.5vw,36px)}
+ .info-copy p{font-size:16px;line-height:1.52;margin-top:12px}
+ .info-intro .actions{margin-top:18px;font-size:15px}
+ .info-photo{width:100%;height:clamp(175px,54vw,296px);object-position:center;mask-image:linear-gradient(transparent,#000 25%)}
+ .info-intro .info-rings{opacity:.48}
+ .info-quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px 12px;padding:10px 0 12px;font-size:clamp(14px,3.85vw,17px)}
+ .info-quick a,.info-quick a[href^=mailto]{min-height:44px;white-space:nowrap}
+ .info-quick span{font-size:14px;margin:0}
+ .info-quick a.more{grid-column:1/-1;justify-content:start}
+ .info-quick a[href^=mailto]{gap:6px}
+ .info-quick a[href^=mailto] .icon{width:17px}
+ .info-pair,.record,.dealer-story>.container{gap:24px}
+ .info-services{margin-top:20px}
+ .workshop dl{row-gap:20px}
+ .workshop dt{font-size:24px}
+ .workshop dd{font-size:15px}
+ .workshop,.info-models{hyphens:manual}
+ .equipment-table li{overflow-wrap:anywhere}
+ .dealer-story .actions{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px}
+ .dealer-story .actions .button{grid-column:1/-1}
+ .dealer-story .actions .more{font-size:15px;min-height:44px}
+ .equipment-study{margin-inline:auto;width:min(100%,410px)}
+ .record .scan figcaption{text-align:center;overflow-wrap:break-word}
+ .info-models summary{min-height:54px}
+}
+@media(max-width:405px){
+ .info-quick a[href^=mailto] .icon{display:none}
+ .info-quick span{font-size:13px}
+ .info-quick{gap:2px 6px}
+ .info-intro .actions{gap:6px 14px;font-size:14px}
+ .info-intro .actions .button{padding-inline:12px}
+}
+@media(max-width:359px){
+ .workshop dl{grid-template-columns:1fr;gap:9px}
+ .workshop dt:not(:first-child){margin-top:12px}
+ .info-quick{font-size:13px}
+ .info-quick span{font-size:12px}
+ .info-intro .actions{display:grid;grid-template-columns:1fr;width:100%}
+ .info-copy h1{font-size:27px}
+ .dealer-story .actions .more{font-size:14px}
+}
+@media(min-width:761px) and (max-width:940px){
+ .workshop .container{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);column-gap:24px}
+ .workshop dd{font-size:15px}
+ .workshop dt{font-size:23px}
+ .info-quick{justify-content:space-between;gap:8px 16px}
+ .info-quick a,.info-quick span{min-height:40px;display:inline-flex;align-items:center}
+ .stand-intro .info-photo{width:52%;object-fit:cover;object-position:57% center}
+ .stand-intro .info-rings{left:49%;opacity:.4}
+ .info-models summary{font-size:17px}
+}

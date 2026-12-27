@@ -1,0 +1,1276 @@
+/* INT catalogue v2. Scoped web + print styles. Open Sans, fonts and vector patterns embedded. */
+@font-face{font-family:INT-OpenSans;src:url('fonts/OpenSans-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:INT-OpenSans;src:url('fonts/OpenSans-SemiBold.ttf') format('truetype');font-weight:600;font-display:swap}
+@font-face{font-family:INT-OpenSans;src:url('fonts/OpenSans-Bold.ttf') format('truetype');font-weight:700 900;font-display:swap}
+.int-v3{--navy:#032956;--blue:#0863a1;--cyan:#27afe6;--ice:#e7f4fb;--pale:#f4f9fc;--red:#d52d40;--ink:#14334f;--white:#fff;--pattern-light:url('patterns/int-pattern-light.svg');--pattern-dark:url('patterns/int-pattern-dark.svg');--ring:none;font-family:INT-OpenSans,'Open Sans',Arial,sans-serif;color:var(--navy);background:transparent;font-size:14.5pt;line-height:1.38;margin:0;isolation:isolate;padding-bottom:0}
+
+/* Scoped baseline against WordPress theme typography. */
+.int-v3{font-style:normal;text-align:left;letter-spacing:normal;text-transform:none;word-break:normal}
+.int-v3 h1,.int-v3 h2,.int-v3 h3,.int-v3 h4,.int-v3 p,.int-v3 a,.int-v3 span,.int-v3 b,.int-v3 strong,.int-v3 small,.int-v3 button{font-family:inherit;text-transform:none}
+.int-v3 img{border:0;box-shadow:none;margin:0;padding:0}
+.int-v3 figure,.int-v3 nav{padding:0;border:0}
+.int-v3 nav{background:none}
+
+.int-v3 *{box-sizing:border-box}
+.int-v3 a{color:inherit;text-decoration:none}
+.int-v3 img{display:block;max-width:100%}
+.int-v3 p,.int-v3 h1,.int-v3 h2,.int-v3 h3,.int-v3 h4,.int-v3 figure{margin:0}
+.int-v3 .catalog-toolbar{display:flex;align-items:center;justify-content:space-between;gap:20px;max-width:1550px;margin:auto;padding:18px 24px;font-size:16px}
+.int-v3 .catalog-toolbar div{display:flex;gap:10px}
+.int-v3 .catalog-toolbar a,.int-v3 button{display:inline-flex;align-items:center;justify-content:center;padding:12px 20px;border:0;background:var(--navy);color:white;font:600 16px INT-OpenSans,Arial,sans-serif;cursor:pointer;min-height:44px}
+.int-v3 a:focus-visible,.int-v3 button:focus-visible{outline:3px solid var(--cyan);outline-offset:4px}
+.int-v3 .catalog-toolbar a:hover,.int-v3 button:hover{background:var(--blue)}
+.int-v3 .spread-frame{width:420mm;height:297mm;margin:0 auto 24px}
+.int-v3 .int-spread{display:grid;grid-template-columns:210mm 210mm;width:420mm;height:297mm;transform-origin:top left;background:white}
+.int-v3 .int-page{position:relative;width:210mm;height:297mm;overflow:hidden;background:var(--white);background-image:var(--pattern-light);background-size:100% 100%;color:var(--navy)}
+.int-v3 .page-header{position:absolute;left:16mm;right:16mm;top:10mm;height:16mm;display:flex;align-items:center;justify-content:space-between;gap:10mm;font-size:11.5pt;font-weight:600;z-index:2}
+.int-v3 .page-header img{width:20mm;height:20mm;background:transparent;border-radius:0}
+.int-v3 .page-content{position:absolute;top:35mm;left:16mm;right:16mm;z-index:1}
+.int-v3 h1,.int-v3 h2{font-size:32pt;line-height:1.08;letter-spacing:-.035em;font-weight:700;margin-bottom:6mm}
+.int-v3 h3{font-size:18pt;line-height:1.2;font-weight:700;margin-bottom:2mm;letter-spacing:-.02em}
+.int-v3 h4{font-size:16pt;line-height:1.2;font-weight:700;margin-bottom:2mm}
+.int-v3 p{font-size:14.5pt;line-height:1.38}
+.int-v3 .lead{font-size:16pt;line-height:1.35;margin-bottom:6mm;max-width:175mm}
+.int-v3 .pub-note{font-size:10pt;line-height:1.35;margin-top:4mm;color:#3e586d;max-width:172mm}
+.int-v3 .qr-link{position:absolute;left:16mm;bottom:19mm;display:flex;align-items:center;gap:4mm;max-width:166mm;z-index:3;font-size:10.5pt;line-height:1.3;font-weight:600}
+.int-v3 .qr-link img{width:22mm;height:22mm;background:white;flex-shrink:0}
+.int-v3 .qr-link span{max-width:105mm}
+.int-v3 .int-folio{position:absolute;bottom:7mm;left:16mm;right:16mm;display:flex;justify-content:space-between;align-items:center;font-size:10.5pt;font-weight:600;z-index:3}
+.int-v3 .int-folio span{font-variant-numeric:tabular-nums}
+.int-v3 .dark{color:white;background-color:var(--navy);background-image:var(--pattern-dark)}
+.int-v3 .dark .pub-note{color:#d4e8f5}
+.int-v3 .dark .page-header{color:white}
+.int-v3 .brand-line{display:flex;align-items:center;gap:6mm;margin-bottom:5mm;min-height:12mm}
+.int-v3 .brand-line strong{font-size:29pt;line-height:1;font-weight:700;letter-spacing:-.025em}
+.int-v3 .brand-line span{font-size:12pt;line-height:1.25;max-width:105mm;font-weight:600}
+.int-v3 .pub-photo{position:relative;margin:2mm 0 5mm;background:var(--white);text-align:left}
+.int-v3 .pub-photo img{object-fit:contain;width:100%;height:100%;mix-blend-mode:multiply}
+.int-v3 .pub-photo figcaption{font-size:10pt;line-height:1.3;color:#3e586d;margin-top:1mm}
+.int-v3 .hero-photo{height:85mm}
+.int-v3 .hero-photo img{height:78mm}
+.int-v3 .facts{display:flex;gap:7mm;margin:5mm 0 5mm}
+.int-v3 .facts>div{flex:1}
+.int-v3 .facts strong{display:block;font-size:25pt;line-height:1.12;letter-spacing:-.035em;white-space:nowrap}
+.int-v3 .facts span{display:block;font-size:11.5pt;line-height:1.25;margin-top:1.5mm}
+.int-v3 .benefits{display:grid;gap:5mm;margin-top:5mm}
+.int-v3 .benefits p{font-size:14pt;line-height:1.35}
+.int-v3 .round-icon{width:25mm;height:25mm;flex-shrink:0;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#e3f6ff,#a3dbf6);color:var(--navy)}
+.int-v3 .round-icon svg{width:20mm;height:20mm}
+/* Covers: one wraparound spread, large logo and product. */
+.int-v3 .cover{background-color:white;background-image:var(--pattern-light)}
+.int-v3 .cover .page-content,.int-v3 .back .page-content{inset:0}
+.int-v3 .brand-sign{display:flex;align-items:center;gap:5mm;position:absolute;left:16mm;top:14mm}
+.int-v3 .brand-sign img{width:34mm;height:34mm;border-radius:0;background:transparent}
+.int-v3 .brand-sign strong{font-size:31pt;line-height:1.1;display:block;letter-spacing:-.04em}
+.int-v3 .brand-sign span{font-size:11.5pt;line-height:1.25;display:block;margin-top:1.5mm}
+.int-v3 .cover-copy{position:absolute;top:63mm;left:16mm;right:16mm}
+.int-v3 .cover-copy .edition{font-size:12pt;margin-bottom:5mm}
+.int-v3 .cover h2{font-size:36pt;line-height:1.04;margin-bottom:5mm}
+.int-v3 .cover-copy>p:last-child{font-size:15pt;line-height:1.35}
+.int-v3 .cover-scene{position:absolute;left:7mm;right:0;top:126mm;height:101mm;background:var(--ring) center/100% 100% no-repeat}
+.int-v3 .cover-monitor{position:absolute;left:16mm;top:0;width:174mm;height:105mm;object-fit:contain}
+.int-v3 .cover-printer{position:absolute;left:14mm;bottom:-3mm;width:77mm;height:46mm;object-fit:contain;mix-blend-mode:multiply}
+.int-v3 .cover-bottom{position:absolute;left:16mm;top:230mm;right:16mm;display:flex;gap:8mm;align-items:center}
+.int-v3 .cover-bottom strong{font-size:22pt;line-height:1.1;white-space:nowrap}
+.int-v3 .cover-bottom span{font-size:11pt;line-height:1.3}
+.int-v3 .cover .qr-link{bottom:17mm}
+.int-v3 .back .brand-sign{color:white}
+.int-v3 .back-copy{position:absolute;top:72mm;left:16mm;right:16mm}
+.int-v3 .back-copy h2{font-size:38pt;line-height:1.08;margin-bottom:9mm}
+.int-v3 .back-copy p{font-size:25pt}
+.int-v3 .back-contact{position:absolute;left:16mm;top:168mm;display:flex;flex-direction:column;gap:4mm}
+.int-v3 .back-contact a{font-size:20pt;font-weight:600}
+.int-v3 .back-contact a:first-child{font-size:35pt;margin-bottom:2mm;font-weight:700}
+/* Introduction and editorial spread. */
+.int-v3 .pub-contents .lead{max-width:155mm}
+.int-v3 .toc{display:flex;flex-direction:column;margin-top:7mm;gap:0}
+.int-v3 .toc a{display:flex;justify-content:space-between;gap:7mm;align-items:center;min-height:14mm;font-size:14.5pt;padding:2.5mm 0}
+.int-v3 .toc a:nth-child(3),.int-v3 .toc a:nth-child(6),.int-v3 .toc a:nth-child(9){margin-top:3mm}
+.int-v3 .toc a b{font-size:15pt;color:var(--blue);white-space:nowrap}
+.int-v3 .toc a:hover span{text-decoration:underline}
+.int-v3 .company .lead{max-width:168mm}
+.int-v3 .year-orbit{width:82mm;height:82mm;border:3mm solid #4cbbe9;border-right-color:#c9efff;border-bottom-color:#187fc1;border-radius:50%;margin:7mm auto 9mm;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--navy)}
+.int-v3 .year-orbit span{font-size:14pt}
+.int-v3 .year-orbit strong{font-size:82pt;line-height:1;letter-spacing:-.07em;padding-right:4mm}
+.int-v3 .year-orbit b{font-size:17pt;line-height:1.2}
+.int-v3 .company .page-content>p:not(.lead){font-size:15pt;max-width:173mm}
+.int-v3 .brand-cloud{display:flex;align-items:baseline;flex-wrap:wrap;gap:3mm 6mm;margin-top:9mm;max-width:168mm}
+.int-v3 .brand-cloud strong{font-size:26pt}
+.int-v3 .brand-cloud span{font-size:17pt;font-weight:700}
+.int-v3 .brand-cloud small{font-size:11pt;display:block;flex-basis:100%}
+.int-v3 .metric-list{display:flex;flex-direction:column;gap:12mm;margin-top:15mm;margin-bottom:13mm}
+.int-v3 .metric{display:flex;align-items:center;gap:7mm}
+.int-v3 .metric .round-icon{width:37mm;height:37mm}
+.int-v3 .metric .round-icon svg{width:26mm;height:26mm}
+.int-v3 .metric strong{display:block;font-size:47pt;line-height:1.1;letter-spacing:-.04em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.int-v3 .metric span{font-size:15pt;display:block;margin-top:2mm}
+.int-v3 .experience .pub-note{max-width:150mm}
+.int-v3 .partnership .lead{max-width:172mm}
+.int-v3 .journey{display:flex;flex-direction:column;margin-top:10mm;gap:9mm;position:relative;padding-left:9mm}
+.int-v3 .journey:before{content:'';position:absolute;left:0;top:1mm;bottom:0;width:2mm;background:linear-gradient(var(--blue),var(--cyan),#e0f3fc)}
+.int-v3 .journey h3{font-size:21pt}
+.int-v3 .journey p{font-size:15pt}
+.int-v3 .promise{margin-top:12mm;background:var(--navy);color:white;padding:8mm 9mm;border-radius:0 14mm 0 0}
+.int-v3 .promise strong{display:block;font-size:28pt;line-height:1.1;margin-bottom:3mm}
+.int-v3 .promise span{font-size:14pt;line-height:1.35}
+/* Direction spread: three monitor disciplines; two print systems and video. */
+.int-v3 .range-banner{display:flex;align-items:center;gap:7mm;margin:7mm 0 9mm}
+.int-v3 .range-banner strong{font-size:52pt;letter-spacing:-.06em;white-space:nowrap;line-height:1.1}
+.int-v3 .range-banner span{font-size:12.5pt;line-height:1.35}
+.int-v3 .direction-list{display:flex;flex-direction:column;gap:10mm}
+.int-v3 .direction-list>div{display:flex;align-items:center;gap:5mm;position:relative}
+.int-v3 .direction-list>div>div:nth-child(2){flex:1}
+.int-v3 .direction-list h3{font-size:19pt;max-width:120mm}
+.int-v3 .direction-list p{font-size:12pt;line-height:1.35;max-width:112mm}
+.int-v3 .direction-list b{font-size:11pt;align-self:flex-start;padding-top:2mm}
+.int-v3 .overview-monitors .brand-line{margin-top:14mm;gap:8mm}
+.int-v3 .overview-monitors .brand-line strong{font-size:30pt}
+.int-v3 .overview-monitors .brand-line span{font-size:13pt}
+.int-v3 .overview-monitors .pub-note{max-width:152mm;margin-top:8mm}
+.int-v3 .direction-pairs{display:flex;flex-direction:column;gap:9mm;margin-top:10mm}
+.int-v3 .pub-pair{display:flex;align-items:flex-start;gap:5mm;position:relative;min-height:49mm;padding-bottom:4mm}
+.int-v3 .pub-pair h3{font-size:20pt}
+.int-v3 .pub-pair h4{font-size:17pt;margin-top:6mm}
+.int-v3 .pub-pair p{font-size:12pt}
+.int-v3 .pub-pair>div:nth-child(2){flex:1}
+.int-v3 .pub-pair>b{font-size:11pt;position:absolute;right:0;bottom:0}
+.int-v3 .overview-print .pub-note{max-width:147mm;margin-top:7mm}
+/* Product spreads: broad images, few parameters, generous reading scale. */
+.int-v3 .hero-category .page-content{top:34mm}
+.int-v3 .hero-category .hero-photo{background:var(--ring) center/100% 100% no-repeat}
+.int-v3 .hero-category .hero-photo img{mix-blend-mode:multiply}
+.int-v3 .surgery .facts strong{font-size:26pt}
+.int-v3 .surgery .benefits h3{font-size:17pt}
+.int-v3 .surgery .benefits p{font-size:13.5pt}
+.int-v3 .surgery .hero-photo{height:78mm;margin-top:4mm}
+.int-v3 .surgery .hero-photo img{height:71mm}
+.int-v3 .surgery-brands .brand-line strong{font-size:28pt}
+.int-v3 .surgery-brands .brand-line span{font-size:25pt}
+.int-v3 .brand-gallery{display:grid;grid-template-columns:1fr 1fr;gap:3mm 7mm;margin-top:3mm}
+.int-v3 .brand-gallery .sony-shot{grid-column:1/-1}
+.int-v3 .brand-gallery .pub-photo{margin:0;height:62mm;background:var(--pale)}
+.int-v3 .brand-gallery .pub-photo img{height:54mm}
+.int-v3 .brand-gallery .pub-photo figcaption{font-size:14pt;font-weight:700;color:var(--navy)}
+.int-v3 .brand-gallery .sony-shot .pub-photo{height:65mm}
+.int-v3 .brand-gallery .sony-shot .pub-photo img{height:57mm}
+.int-v3 .surgery-brands .benefits{grid-template-columns:1fr 1fr;gap:7mm;margin-top:7mm}
+.int-v3 .surgery-brands .benefits h3{font-size:16pt}
+.int-v3 .surgery-brands .benefits p{font-size:12.5pt}
+.int-v3 .diagnostic-scene{position:relative;height:89mm;margin-top:4mm;margin-bottom:5mm;background:var(--ring) center/100% 100% no-repeat}
+.int-v3 .diagnostic-scene .portrait{position:absolute;width:65mm;height:84mm;object-fit:contain;left:0;bottom:0}
+.int-v3 .diagnostic-scene .landscape{position:absolute;width:116mm;height:83mm;object-fit:contain;right:0;bottom:0}
+.int-v3 .wide .hero-photo{height:106mm;margin-top:3mm}
+.int-v3 .wide .hero-photo img{height:99mm}
+.int-v3 .wide .facts strong{font-size:27pt}
+.int-v3 .clinical-scene{height:105mm;position:relative;margin-top:3mm;background:var(--ring) center/100% 100% no-repeat}
+.int-v3 .clinical-scene>img{width:135mm;height:105mm;object-fit:contain;mix-blend-mode:multiply;margin-left:0}
+.int-v3 .size-callout{position:absolute;right:0;top:14mm;display:flex;flex-direction:column;align-items:flex-end}
+.int-v3 .size-callout span{font-size:17pt}
+.int-v3 .size-callout strong{font-size:58pt;line-height:1;letter-spacing:-.065em}
+.int-v3 .clinical .facts{margin-top:6mm}
+.int-v3 .ultrasound .facts strong{font-size:23pt}
+.int-v3 .paper .hero-photo{height:88mm}
+.int-v3 .paper .hero-photo img{height:81mm}
+.int-v3 .material-types{display:flex;flex-wrap:wrap;gap:3mm 6mm;margin:5mm 0 6mm}
+.int-v3 .material-types span{font-size:16pt;line-height:1.2;font-weight:600}
+.int-v3 .material-types span:before{content:'';display:inline-block;vertical-align:middle;width:2mm;height:2mm;border-radius:50%;background:var(--blue);margin-right:2mm}
+.int-v3 .dicom .brand-line{align-items:flex-start}
+.int-v3 .dicom .brand-line span{max-width:90mm}
+.int-v3 .dicom-photo{height:119mm;margin-top:0}
+.int-v3 .dicom-photo img{height:112mm}
+.int-v3 .film .brand-line strong{font-size:27pt}
+.int-v3 .film .brand-line span{font-size:18pt}
+.int-v3 .film-scene{display:flex;align-items:center;gap:0;height:88mm;margin-top:6mm;background:var(--ring) center/100% 100% no-repeat}
+.int-v3 .film-scene img{width:54%;height:88mm;object-fit:contain;mix-blend-mode:multiply}
+.int-v3 .film-scene img:last-child{width:46%;height:75mm}
+.int-v3 .film .benefits{grid-template-columns:1fr 1fr;gap:7mm;margin-top:7mm;margin-bottom:7mm}
+.int-v3 .film .benefits h3{font-size:17pt}
+.int-v3 .film .benefits p{font-size:13pt}
+.int-v3 .video-photo{height:100mm}
+.int-v3 .video-photo img{height:93mm}
+.int-v3 .video .facts strong{font-size:25pt}
+/* Service is a full statement, not a footnote. */
+.int-v3 .service .lead{font-size:20pt;max-width:160mm;margin-top:8mm}
+.int-v3 .service-hero{display:flex;align-items:center;gap:7mm;margin-top:14mm;margin-bottom:12mm}
+.int-v3 .service-hero .round-icon{width:46mm;height:46mm}
+.int-v3 .service-hero .round-icon svg{width:32mm;height:32mm}
+.int-v3 .service-hero strong{font-size:23pt;line-height:1.15;display:block;margin-bottom:4mm}
+.int-v3 .service-hero span{font-size:12pt;line-height:1.3;display:block;max-width:100mm}
+.int-v3 .service .benefits{gap:8mm;max-width:169mm}
+.int-v3 .service .benefits h3{font-size:19pt}
+.int-v3 .service .benefits p{font-size:14.5pt}
+.int-v3 .contacts .lead{max-width:165mm}
+.int-v3 .contact-block{margin-top:11mm}
+.int-v3 .contact-block h3{font-size:18pt;margin-bottom:4mm}
+.int-v3 .contact-block a{display:block}
+.int-v3 .contact-block .phone{font-size:24pt;font-weight:700;line-height:1.2;margin-bottom:2mm;letter-spacing:-.02em}
+.int-v3 .contact-block .email{font-size:19pt;margin:3mm 0 4mm;color:var(--blue);font-weight:600}
+.int-v3 .contact-block p{font-size:14pt}
+.int-v3 .contact-hint{font-size:12pt;line-height:1.35;margin-top:9mm}
+/* При выводе в PDF Chromium округляет дробные CSS-пиксели.
+   Целая ширина листа и такая же ширина рамки исключают белую кромку. */
+@page{size:1123px 210mm;margin:0}
+@media print{html,body{margin:0!important;padding:0!important;width:420mm!important;background:white!important}.int-v3{margin:0!important;padding:0!important;background:white!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.int-v3 .catalog-toolbar{display:none!important}.int-v3 .spread-frame{width:420mm!important;height:297mm!important;margin:0!important;break-after:page;page-break-after:always}.int-v3 .spread-frame:last-child{break-after:auto;page-break-after:auto}.int-v3 .int-spread{transform:none!important;width:420mm!important;height:297mm!important}.int-v3 a{color:inherit!important;text-decoration:none!important}}
+@media screen and (max-width:980px){
+.int-v3{font-size:16px;padding-bottom:0}.int-v3 .catalog-toolbar{padding:14px 16px;align-items:flex-start;font-size:14px}.int-v3 .catalog-toolbar div{flex-direction:column}.int-v3 .catalog-toolbar a,.int-v3 button{font-size:14px;padding:10px 14px}.int-v3 .spread-frame{width:100%!important;height:auto!important;margin:0}.int-v3 .int-spread{display:block;width:100%;height:auto;transform:none!important}.int-v3 .int-page{width:100%;height:auto;min-height:0;padding:24px 22px 18px;background-size:100% auto;background-position:bottom;background-repeat:no-repeat}.int-v3 .page-header{position:static;height:auto;margin-bottom:24px;font-size:13px}.int-v3 .page-header img{width:45px;height:45px}.int-v3 .page-content{position:relative;inset:auto!important}.int-v3 h1,.int-v3 h2{font-size:31px;line-height:1.1;margin-bottom:20px}.int-v3 h3{font-size:22px}.int-v3 h4{font-size:19px}.int-v3 p,.int-v3 .lead,.int-v3 .benefits p{font-size:17px;line-height:1.45}.int-v3 .lead{margin-bottom:20px}.int-v3 .pub-note{font-size:12px;line-height:1.45;max-width:100%}.int-v3 .qr-link{position:relative;inset:auto;margin-top:24px;font-size:13px;max-width:100%;gap:12px}.int-v3 .qr-link img{width:70px;height:70px}.int-v3 .qr-link span{max-width:200px}.int-v3 .int-folio{position:relative;inset:auto;margin-top:22px;font-size:13px}.int-v3 .brand-line{gap:16px;min-height:0;margin-bottom:18px;flex-wrap:wrap}.int-v3 .brand-line strong{font-size:34px!important}.int-v3 .brand-line span{font-size:16px!important;max-width:100%!important}.int-v3 .hero-photo,.int-v3 .wide .hero-photo,.int-v3 .dicom-photo,.int-v3 .paper .hero-photo,.int-v3 .video-photo,.int-v3 .surgery .hero-photo{height:240px;margin:20px 0}.int-v3 .hero-photo img,.int-v3 .wide .hero-photo img,.int-v3 .dicom-photo img,.int-v3 .paper .hero-photo img,.int-v3 .video-photo img,.int-v3 .surgery .hero-photo img{height:215px}.int-v3 .pub-photo figcaption{font-size:12px}.int-v3 .facts{gap:16px;margin:24px 0}.int-v3 .facts strong{font-size:25px!important;white-space:normal}.int-v3 .facts span{font-size:13px}.int-v3 .benefits{gap:20px;margin-top:22px}.int-v3 .benefits h3{font-size:22px!important}.int-v3 .brand-sign{position:static;gap:16px;margin-bottom:30px}.int-v3 .brand-sign img{width:88px;height:88px}.int-v3 .brand-sign strong{font-size:36px}.int-v3 .brand-sign span{font-size:13px}.int-v3 .cover-copy,.int-v3 .back-copy,.int-v3 .back-contact,.int-v3 .cover-bottom{position:static;inset:auto}.int-v3 .cover h2,.int-v3 .back-copy h2{font-size:34px}.int-v3 .cover-copy .edition{font-size:14px}.int-v3 .cover-copy>p:last-child{font-size:17px}.int-v3 .cover-scene{position:relative;inset:auto;height:240px;margin-top:25px}.int-v3 .cover-monitor{width:100%;height:210px;top:0;left:0}.int-v3 .cover-printer{width:43%;height:100px;left:0;bottom:0}.int-v3 .cover-bottom{display:block;margin-top:20px}.int-v3 .cover-bottom strong{font-size:27px;display:block;margin-bottom:8px}.int-v3 .cover-bottom span{font-size:16px}.int-v3 .back{display:none}.int-v3 .toc{margin-top:24px}.int-v3 .toc a{font-size:16px;min-height:48px}.int-v3 .toc a b{font-size:15px}.int-v3 .year-orbit{width:220px;height:220px;border-width:8px;margin:30px auto}.int-v3 .year-orbit strong{font-size:110px}.int-v3 .year-orbit span{font-size:18px}.int-v3 .year-orbit b{font-size:22px}.int-v3 .company .page-content>p:not(.lead){font-size:17px}.int-v3 .brand-cloud{gap:10px 18px;margin-top:28px;max-width:100%}.int-v3 .brand-cloud strong{font-size:30px}.int-v3 .brand-cloud span{font-size:20px}.int-v3 .brand-cloud small{font-size:13px}.int-v3 .metric-list{gap:28px;margin:36px 0}.int-v3 .metric{gap:18px}.int-v3 .metric .round-icon{width:74px;height:74px}.int-v3 .metric .round-icon svg{width:56px;height:56px}.int-v3 .metric strong{font-size:40px}.int-v3 .metric span{font-size:15px}.int-v3 .journey{gap:28px;padding-left:20px;margin-top:30px}.int-v3 .journey h3{font-size:24px}.int-v3 .journey p{font-size:17px}.int-v3 .promise{margin-top:30px;padding:24px}.int-v3 .promise strong{font-size:29px}.int-v3 .promise span{font-size:16px}.int-v3 .range-banner{display:block;margin:26px 0}.int-v3 .range-banner strong{font-size:62px}.int-v3 .range-banner span{font-size:16px;display:block;margin-top:10px}.int-v3 .round-icon{width:62px;height:62px}.int-v3 .round-icon svg{width:48px;height:48px}.int-v3 .direction-list{gap:30px}.int-v3 .direction-list>div{gap:14px;align-items:flex-start}.int-v3 .direction-list h3{font-size:21px}.int-v3 .direction-list p{font-size:15px}.int-v3 .direction-list b{display:none}.int-v3 .overview-monitors .brand-line{margin-top:30px}.int-v3 .overview-monitors .pub-note{margin-top:20px;max-width:100%}.int-v3 .direction-pairs{gap:30px;margin-top:30px}.int-v3 .pub-pair{gap:14px;min-height:0;padding-bottom:12px}.int-v3 .pub-pair h3{font-size:22px}.int-v3 .pub-pair h4{font-size:20px;margin-top:18px}.int-v3 .pub-pair p{font-size:15px}.int-v3 .pub-pair>b{font-size:12px}.int-v3 .overview-print .pub-note{max-width:100%}.int-v3 .brand-gallery{gap:20px 16px}.int-v3 .brand-gallery .pub-photo{height:160px}.int-v3 .brand-gallery .pub-photo img{height:135px}.int-v3 .brand-gallery .sony-shot .pub-photo{height:220px}.int-v3 .brand-gallery .sony-shot .pub-photo img{height:195px}.int-v3 .brand-gallery .pub-photo figcaption{font-size:17px}.int-v3 .surgery-brands .benefits,.int-v3 .film .benefits{grid-template-columns:1fr;gap:20px;margin-top:28px}.int-v3 .surgery-brands .benefits p,.int-v3 .film .benefits p{font-size:17px}.int-v3 .diagnostic-scene{height:240px}.int-v3 .diagnostic-scene .portrait{width:37%;height:220px}.int-v3 .diagnostic-scene .landscape{width:64%;height:220px}.int-v3 .clinical-scene{height:270px}.int-v3 .clinical-scene>img{width:80%;height:250px}.int-v3 .size-callout{top:20px}.int-v3 .size-callout span{font-size:18px}.int-v3 .size-callout strong{font-size:56px}.int-v3 .material-types{gap:12px;margin:24px 0}.int-v3 .material-types span{font-size:18px}.int-v3 .film-scene{height:230px}.int-v3 .film-scene img{height:230px}.int-v3 .film-scene img:last-child{height:190px}.int-v3 .service .lead{font-size:22px;margin-top:24px}.int-v3 .service-hero{gap:18px;margin:35px 0}.int-v3 .service-hero .round-icon{width:90px;height:90px}.int-v3 .service-hero .round-icon svg{width:66px;height:66px}.int-v3 .service-hero strong{font-size:24px}.int-v3 .service-hero span{font-size:14px}.int-v3 .service .benefits{gap:26px}.int-v3 .service .benefits p{font-size:17px}.int-v3 .contact-block{margin-top:32px}.int-v3 .contact-block h3{font-size:21px}.int-v3 .contact-block .phone{font-size:27px}.int-v3 .contact-block .email{font-size:22px}.int-v3 .contact-block p{font-size:16px}.int-v3 .contact-hint{font-size:15px;margin-top:28px}}
+
+/* Visual review corrections: preserve product photographs and protect text contrast. */
+.int-v3 .pub-photo img,.int-v3 .hero-category .hero-photo img,.int-v3 .cover-printer,.int-v3 .clinical-scene>img,.int-v3 .film-scene img{mix-blend-mode:normal}
+.int-v3 .dark{background-image:linear-gradient(90deg,var(--navy) 0%,var(--navy) 67%,transparent 100%),var(--pattern-dark)}
+.int-v3 .back{background-image:var(--pattern-dark)}
+.int-v3 .int-folio{left:0;right:0;bottom:0;height:13mm;padding:0 16mm;background:var(--navy);color:white}
+.int-v3 .dark .qr-link span{background:var(--navy);padding:2mm 3mm 2mm 0}
+@media print,screen and (min-width:981px){
+.int-v3 .cover-monitor{width:165mm;height:91mm;left:17mm;top:-4mm}
+.int-v3 .cover-printer{width:72mm;height:44mm;left:16mm;bottom:0;object-fit:contain}
+.int-v3 .cover-bottom{top:235mm}
+.int-v3 .cover-bottom span{max-width:82mm}
+.int-v3 .surgery-brands .brand-gallery .sony-shot .pub-photo{height:65mm}
+.int-v3 .surgery-brands .benefits{margin-top:13mm}
+.int-v3 .surgery-brands .benefits p{font-size:13pt}
+.int-v3 .surgery-brands .pub-note{font-size:10pt;margin-top:4mm}
+.int-v3 .surgery,.int-v3 .diagnostic,.int-v3 .clinical{background-image:linear-gradient(var(--navy) 0 83mm,transparent 83mm),var(--pattern-light)}
+.int-v3 .surgery .page-header,.int-v3 .surgery h2,.int-v3 .surgery .brand-line,.int-v3 .diagnostic .page-header,.int-v3 .diagnostic h2,.int-v3 .diagnostic .brand-line,.int-v3 .clinical .page-header,.int-v3 .clinical h2,.int-v3 .clinical .brand-line{color:white}
+.int-v3 .surgery .lead,.int-v3 .diagnostic .lead{margin-top:8mm}
+.int-v3 .surgery .hero-photo{height:88mm}
+.int-v3 .surgery .hero-photo img{height:81mm}
+.int-v3 .clinical-scene{margin-top:8mm}
+.int-v3 .service .benefits{max-width:156mm}
+.int-v3 .overview-monitors .pub-note{max-width:142mm}
+}
+@media screen and (max-width:980px){.int-v3 .int-folio{margin:24px -22px -18px;padding:16px 22px;height:auto}.int-v3 .dark{background-image:linear-gradient(90deg,var(--navy) 0%,var(--navy) 80%,transparent 100%),var(--pattern-dark)}.int-v3 .qr-link span{background:transparent;padding:0}.int-v3 .surgery-brands .brand-gallery{margin-top:24px}}
+
+/* Keep the signature ribbons at the page edge; the equipment has a quiet field. */
+.int-v3 .hero-category .hero-photo,.int-v3 .cover-scene,.int-v3 .clinical-scene,.int-v3 .film-scene,.int-v3 .diagnostic-scene{background:transparent}
+.int-v3 .brand-gallery .pub-photo{background:white}
+.int-v3 .pub-pair>b{top:1mm;bottom:auto}
+.int-v3 .pub-pair>div:nth-child(2){padding-right:12mm}
+@media print,screen and (min-width:981px){
+.int-v3 .cover-scene{top:120mm;height:113mm}
+.int-v3 .cover-monitor{width:181mm;height:110mm;left:5mm;top:0}
+.int-v3 .ultrasound .hero-photo{height:95mm}
+.int-v3 .ultrasound .hero-photo img{height:88mm}
+.int-v3 .paper .hero-photo{height:98mm}
+.int-v3 .paper .hero-photo img{height:91mm}
+.int-v3 .video-photo{height:110mm}
+.int-v3 .video-photo img{height:103mm}
+}
+@media screen and (max-width:980px){.int-v3 .pub-pair>div:nth-child(2){padding-right:0}.int-v3 .pub-pair>b{position:static;font-size:12px;margin-left:auto;white-space:nowrap}.int-v3 .cover-scene{height:230px}.int-v3 .cover-monitor{height:230px}}
+
+.int-v3 .dark:not(.back){background-image:linear-gradient(90deg,var(--navy) 0%,var(--navy) 80%,transparent 100%),var(--pattern-dark)}
+@media print,screen and (min-width:981px){.int-v3 .company .page-content>p:not(.lead){max-width:150mm}.int-v3 .company .brand-cloud{max-width:145mm}}
+
+/* V3 approved 01 + 05: local vector arcs, clean reading fields. */
+.int-v3 .dark,.int-v3 .dark:not(.back),.int-v3 .back{background-image:var(--pattern-dark)}
+.int-v3 .company .brand-cloud{display:grid;grid-template-columns:repeat(3,max-content);gap:3mm 8mm;max-width:none;align-items:baseline}
+.int-v3 .company .brand-cloud small{grid-column:1/-1}
+.int-v3 .direction-photo{width:46mm;height:34mm;flex-shrink:0;background:white;border-radius:2mm;display:grid;place-items:center;padding:2mm}
+.int-v3 .direction-photo img{width:100%;height:30mm;object-fit:contain}
+.int-v3 .direction-list{gap:5mm}
+.int-v3 .direction-list>div{min-height:34mm;gap:5mm}
+.int-v3 .direction-list h3{font-size:18pt}
+.int-v3 .direction-list p{font-size:12pt}
+.int-v3 .range-banner{margin:5mm 0 6mm}
+.int-v3 .range-banner strong{font-size:48pt}
+.int-v3 .overview-monitors .brand-line{margin-top:7mm;margin-bottom:3mm}
+.int-v3 .overview-monitors .pub-note{margin-top:4mm;max-width:166mm}
+.int-v3 .direction-pairs{gap:7mm;margin-top:8mm}
+.int-v3 .pub-pair{min-height:51mm;gap:6mm;padding-bottom:0}
+.int-v3 .pair-photos{position:relative;width:55mm;height:49mm;flex-shrink:0}
+.int-v3 .pair-photos .device{position:absolute;left:0;top:0;width:42mm;height:36mm;object-fit:contain}
+.int-v3 .pair-photos .supply{position:absolute;right:0;bottom:0;width:26mm;height:24mm;object-fit:contain}
+.int-v3 .pair-photos.recorder .device{width:55mm;height:43mm}
+.int-v3 .pub-pair h3{font-size:19pt}.int-v3 .pub-pair h4{font-size:16.5pt;margin-top:5mm}
+.int-v3 .pub-pair>div:nth-child(2){padding-right:0}
+.int-v3 .pub-pair>b{top:auto;bottom:1mm}
+.int-v3 .overview-print .pub-note{margin-top:5mm}
+.int-v3 .clinical-inset{position:absolute;right:0;bottom:7mm;width:57mm;background:white;padding:2mm}
+.int-v3 .clinical-inset img{width:100%;height:43mm;object-fit:contain}
+.int-v3 .clinical-inset figcaption{font-size:10pt;line-height:1.25;text-align:center;color:var(--navy)}
+.int-v3 .film .benefits>div{padding-top:3mm;border-top:1mm solid #9ed6ee}
+.int-v3 .film .benefits>div:last-child{border-top-color:var(--navy)}
+.int-v3 .catalog-toolbar{flex-direction:column;justify-content:center;text-align:center;padding:24px;gap:12px}
+@media print,screen and (min-width:981px){
+.int-v3 .surgery,.int-v3 .diagnostic,.int-v3 .clinical{background-image:var(--pattern-dark),linear-gradient(var(--navy) 0 83mm,transparent 83mm),var(--pattern-light)}
+.int-v3 .surgery .lead{margin-top:10mm}
+.int-v3 .brand-gallery .pub-photo figcaption{margin-top:0}
+.int-v3 .brand-gallery .pub-photo img{object-position:center bottom}
+.int-v3 .brand-gallery .sony-shot .pub-photo img{object-position:center bottom}
+.int-v3 .clinical-scene>img{width:129mm}
+}
+@media screen and (max-width:980px){
+.int-v3 .int-page{background-size:100% 100%;background-position:center}
+.int-v3 .company .brand-cloud{gap:10px 20px}
+.int-v3 .company .brand-cloud strong{font-size:30px}.int-v3 .company .brand-cloud span{font-size:20px}
+.int-v3 .direction-list{gap:24px}.int-v3 .direction-list>div{gap:14px;align-items:center}
+.int-v3 .direction-photo{width:105px;height:90px;padding:6px;border-radius:4px}.int-v3 .direction-photo img{height:78px}
+.int-v3 .direction-list h3{font-size:20px}.int-v3 .direction-list p{font-size:14px}
+.int-v3 .range-banner{margin:24px 0}.int-v3 .range-banner strong{font-size:58px}
+.int-v3 .overview-monitors .brand-line{margin-top:28px}.int-v3 .overview-monitors .pub-note{margin-top:16px}
+.int-v3 .direction-pairs{gap:28px;margin-top:26px}.int-v3 .pub-pair{display:grid;grid-template-columns:105px 1fr;min-height:0;gap:14px}
+.int-v3 .pair-photos{width:105px;height:105px}.int-v3 .pair-photos .device{width:90px;height:76px}.int-v3 .pair-photos .supply{width:60px;height:55px}
+.int-v3 .pair-photos.recorder .device{width:105px;height:90px}.int-v3 .pub-pair h3{font-size:21px}.int-v3 .pub-pair h4{font-size:19px;margin-top:16px}.int-v3 .pub-pair>b{display:none}
+.int-v3 .clinical-inset{width:116px;bottom:16px;padding:6px}.int-v3 .clinical-inset img{height:85px}.int-v3 .clinical-inset figcaption{font-size:11px}
+.int-v3 .film .benefits>div{padding-top:12px;border-top-width:3px}
+}
+
+.int-v3 .brand-gallery .pub-photo figcaption{text-align:center}
+.int-v3 .catalog-toolbar p{font-size:13px;line-height:1.5;max-width:800px}
+.int-v3 .int-print-status{font-size:13px;line-height:1.4}
+.int-v3 button:disabled{opacity:.6;cursor:wait}
+
+/* A block caption avoids browser-dependent anonymous line-box rounding in PDF. */
+.int-v3 .promise span{display:block}
+
+/* V3.1 requested badge refinements; original dimensions and placement retained. */
+.int-v3 .year-orbit{position:relative;border-color:transparent;background:linear-gradient(var(--navy),var(--navy)) padding-box,conic-gradient(from 0deg,#ffffff 0deg,#a4dff5 55deg,#4cbbe9 134deg,#187fc1 135deg 225deg,#4cbbe9 226deg,#a4dff5 305deg,#ffffff 360deg) border-box}
+.int-v3 .year-orbit>span{font-size:17pt}
+@media screen and (max-width:980px){.int-v3 .year-orbit>span{font-size:22px}}
+
+.int-v3 .year-orbit>span{line-height:19.32pt}
+@media screen and (max-width:980px){.int-v3 .year-orbit>span{line-height:24.84px}}
+
+
+/* V3.1 — дополнительные обложки и оформление области каталога. */
+.int-v3 .catalog-toolbar {
+    background: transparent;
+    align-items: center;
+}
+
+.int-v3 .catalog-title {
+    margin: 0 0 8px;
+    color: var(--navy);
+    font-size: 30px;
+    line-height: 1.2;
+    font-weight: 700;
+    text-align: center;
+}
+
+.int-v3 .catalog-pages {
+    background: #def2fd;
+    padding: 24px 0 20px;
+}
+
+.int-v3 .catalog-pages > .spread-frame:last-child {
+    margin-bottom: 0;
+}
+
+/* Прозрачная подложка предотвращает белую кайму при сглаживании логотипа. */
+.int-v3 .page-header img,
+.int-v3 .brand-sign img,
+.int-v3 .outer-cover-logo {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+/* Две отдельные обложки; внутренние развороты и их нумерация сохранены. */
+.int-v3 .single-frame {
+    width: 210mm;
+}
+
+.int-v3 .single-spread {
+    width: 210mm;
+    grid-template-columns: 210mm;
+}
+
+.int-v3 .outer-cover {
+    background: var(--navy);
+    color: var(--white);
+}
+
+.int-v3 .outer-cover-label {
+    position: absolute;
+    top: 28mm;
+    left: 16mm;
+    right: 16mm;
+    text-align: center;
+    font-size: 16pt;
+    font-weight: 600;
+    letter-spacing: .08em;
+}
+
+.int-v3 .outer-cover-brand {
+    position: absolute;
+    top: 83mm;
+    left: 16mm;
+    right: 16mm;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.int-v3 .outer-cover-logo {
+    width: 70mm;
+    height: 70mm;
+    object-fit: contain;
+    margin: 0 auto 10mm;
+}
+
+.int-v3 .outer-cover-brand h1 {
+    margin: 0 0 5mm;
+    font-size: 42pt;
+    line-height: 1.1;
+    font-weight: 700;
+    letter-spacing: .03em;
+    color: inherit;
+}
+
+.int-v3 .outer-cover-brand p {
+    font-size: 18pt;
+    line-height: 1.4;
+}
+
+/* Синий фон заканчивается между заголовком и брендом.
+   Координаты текста, иллюстраций и остальных элементов сохранены.
+   Верхние дуги берутся из существующего фирменного SVG-паттерна. */
+@media print, screen and (min-width: 981px) {
+    .int-v3 .surgery,
+    .int-v3 .diagnostic,
+    .int-v3 .clinical,
+    .int-v3 .ultrasound,
+    .int-v3 .dicom {
+        --heading-band-height: 62.44mm;
+        background-image:
+            var(--pattern-dark),
+            linear-gradient(var(--navy) 0 var(--heading-band-height), transparent var(--heading-band-height)),
+            var(--pattern-light);
+    }
+
+    /* Оптический центр промежутка зависит от формы букв последней строки. */
+    .int-v3 .clinical {
+        --heading-band-height: 61.78mm;
+    }
+
+    .int-v3 .dicom {
+        --heading-band-height: 61.38mm;
+    }
+
+    .int-v3 .ultrasound .page-header,
+    .int-v3 .ultrasound h2,
+    .int-v3 .dicom .page-header,
+    .int-v3 .dicom h2 {
+        color: var(--white);
+    }
+
+    .int-v3 .surgery .brand-line,
+    .int-v3 .diagnostic .brand-line,
+    .int-v3 .clinical .brand-line,
+    .int-v3 .ultrasound .brand-line,
+    .int-v3 .dicom .brand-line {
+        color: var(--navy);
+    }
+
+    .int-v3 .surgery .brand-line strong,
+    .int-v3 .diagnostic .brand-line strong,
+    .int-v3 .clinical .brand-line strong,
+    .int-v3 .ultrasound .brand-line strong,
+    .int-v3 .dicom .brand-line strong {
+        font-weight: 700;
+    }
+}
+
+@media screen and (max-width: 980px) {
+    .int-v3 .catalog-title {
+        font-size: 24px;
+    }
+
+    .int-v3 .catalog-pages {
+        padding: 0;
+    }
+
+    .int-v3 .single-spread {
+        width: 100%;
+    }
+
+    .int-v3 .outer-cover {
+        aspect-ratio: 210 / 297;
+        min-height: 480px;
+        padding: 0;
+    }
+
+    .int-v3 .outer-cover-label {
+        top: 9%;
+        left: 20px;
+        right: 20px;
+        font-size: 16px;
+    }
+
+    .int-v3 .outer-cover-brand {
+        top: 28%;
+        left: 20px;
+        right: 20px;
+    }
+
+    .int-v3 .outer-cover-logo {
+        width: 36%;
+        height: auto;
+        margin-bottom: 22px;
+    }
+
+    .int-v3 .outer-cover-brand h1 {
+        font-size: 36px;
+        margin-bottom: 14px;
+    }
+
+    .int-v3 .outer-cover-brand p {
+        font-size: 18px;
+    }
+}
+
+/* В PDF обложки — A5, развороты — A4. Исходная сетка масштабируется при печати. */
+@page int-catalog-cover {
+    size: 560px 210mm;
+    margin: 0;
+}
+
+@media print {
+    /* Автоматическая ширина исключает уменьшение всех листов из-за обложек A4. */
+    html,
+    body {
+        width: auto !important;
+    }
+
+    .int-v3 .catalog-pages {
+        background: transparent;
+        padding: 0;
+    }
+
+    .int-v3 .spread-frame.single-frame {
+        page: int-catalog-cover;
+        width: 210mm !important;
+        height: 297mm !important;
+    }
+
+    .int-v3 .int-spread.single-spread {
+        width: 210mm !important;
+        height: 297mm !important;
+    }
+}
+
+
+/* V3.1 — уточнение навигации на странице 7 и двухстрочного заголовка DICOM. */
+@media print, screen and (min-width: 981px) {
+    .int-v3 .overview-print .pub-pair > b {
+        top: 1.3mm;
+        bottom: auto;
+    }
+
+    .int-v3 .overview-print .pub-pair h3 {
+        padding-right: 17mm;
+    }
+
+    .int-v3 .overview-print .pub-pair:first-child {
+        min-height: 37mm;
+    }
+
+    .int-v3 .overview-print .pair-photos.recorder {
+        height: 37mm;
+    }
+
+    /* Дополнительная строка использует свободное место над фото.
+       Изображение, характеристики и примечания сохраняют свои координаты. */
+    .int-v3 .dicom .dicom-photo {
+        margin-top: -12.192mm;
+    }
+
+    .int-v3 .dicom .brand-line {
+        position: relative;
+        z-index: 1;
+    }
+}
+
+
+/* V3.1 — обложка 01 «Фирменные дуги». Единая композиция для экрана и PDF. */
+.int-v3 .front-cover .front-cover-design {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    font-family: INT-OpenSans, 'Open Sans', Arial, sans-serif;
+}
+
+.int-v3 .front-cover .front-cover-logo {
+    position: absolute;
+    left: 5.532787%;
+    top: 4.329004%;
+    width: 26.229508%;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+@media screen and (max-width: 980px) {
+    .int-v3 .front-cover {
+        min-height: 0;
+        aspect-ratio: 210 / 297;
+    }
+}
+
+
+/* V3.1 — правки обновлённого каталога: изображения, показатели и контакты. */
+.int-v3 .qr-link img {
+    width: 26.4mm;
+    height: 26.4mm;
+}
+
+.int-v3 .cover-bottom strong {
+    white-space: normal;
+}
+
+.int-v3 .surgery .facts .antiglare-title {
+    font-size: 19pt;
+    line-height: 1.12;
+    white-space: normal;
+    letter-spacing: -.025em;
+}
+
+.int-v3 .surgery-brands .brand-gallery .sony-shot {
+    grid-column: auto;
+}
+
+.int-v3 .printer-gallery {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 7mm;
+}
+
+.int-v3 .printer-gallery .pub-photo {
+    margin: 0;
+    min-width: 0;
+}
+
+.int-v3 .printer-gallery .pub-photo img {
+    width: 100%;
+    object-fit: contain;
+    object-position: center;
+}
+
+.int-v3 .printer-gallery .pub-photo figcaption {
+    text-align: center;
+    font-size: 13pt;
+    font-weight: 600;
+    color: var(--navy);
+}
+
+.int-v3 .dicom .brand-line {
+    align-items: center;
+}
+
+.int-v3 .dicom .brand-line span {
+    font-size: 17pt;
+}
+
+/* Нижний контактный блок задней обложки. */
+.int-v3 .rear-contact {
+    position: absolute;
+    left: 16mm;
+    right: 16mm;
+    bottom: 20mm;
+    color: white;
+}
+
+.int-v3 .rear-company {
+    padding-bottom: 7mm;
+    margin-bottom: 7mm;
+    border-bottom: .3mm solid rgba(175, 218, 238, .5);
+}
+
+.int-v3 .rear-company strong {
+    display: block;
+    margin-bottom: 2mm;
+    font-size: 24pt;
+    line-height: 1.1;
+}
+
+.int-v3 .rear-company span {
+    font-size: 12pt;
+    color: #b9d9eb;
+}
+
+.int-v3 .rear-contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10mm;
+    font-size: 14pt;
+    line-height: 1.45;
+}
+
+.int-v3 .rear-contact-grid a {
+    display: block;
+}
+
+.int-v3 .rear-phone,
+.int-v3 .rear-site {
+    font-size: 18pt;
+    font-weight: 600;
+    margin-bottom: 3mm;
+    white-space: nowrap;
+}
+
+.int-v3 .rear-contact address {
+    margin: 0;
+    font-size: 12pt;
+    font-style: normal;
+    color: #b9d9eb;
+}
+
+@media print, screen and (min-width: 981px) {
+    .int-v3 .cover-scene {
+        top: 110mm;
+    }
+
+    .int-v3 .cover-bottom strong {
+        font-size: 17.6pt;
+    }
+
+    .int-v3 .experience .metric-list {
+        gap: 5mm;
+        margin-top: 8mm;
+        margin-bottom: 7mm;
+    }
+
+    .int-v3 .experience .metric {
+        gap: 6mm;
+    }
+
+    .int-v3 .experience .metric .round-icon {
+        width: 25mm;
+        height: 25mm;
+    }
+
+    .int-v3 .experience .metric .round-icon svg {
+        width: 18mm;
+        height: 18mm;
+    }
+
+    .int-v3 .experience .metric strong {
+        font-size: 34pt;
+    }
+
+    .int-v3 .experience .metric span {
+        font-size: 13pt;
+        margin-top: 1mm;
+    }
+
+    .int-v3 .experience .material-metrics {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 7mm;
+        margin-top: 2mm;
+        padding-top: 5mm;
+        border-top: .3mm solid #b9d9eb;
+    }
+
+    .int-v3 .experience .material-metrics .metric {
+        gap: 3mm;
+    }
+
+    .int-v3 .experience .material-metrics .round-icon {
+        width: 18mm;
+        height: 18mm;
+    }
+
+    .int-v3 .experience .material-metrics .round-icon svg {
+        width: 13mm;
+        height: 13mm;
+    }
+
+    .int-v3 .experience .material-metrics strong {
+        font-size: 26pt;
+    }
+
+    .int-v3 .surgery-brands .brand-gallery {
+        height: 130mm;
+        align-items: center;
+    }
+
+    .int-v3 .surgery-brands .brand-gallery .pub-photo,
+    .int-v3 .surgery-brands .brand-gallery .sony-shot .pub-photo {
+        height: 77mm;
+    }
+
+    .int-v3 .surgery-brands .brand-gallery .pub-photo img,
+    .int-v3 .surgery-brands .brand-gallery .sony-shot .pub-photo img {
+        height: 68mm;
+        width: 100%;
+        object-fit: contain;
+        object-position: center;
+    }
+
+    .int-v3 .ultrasound .printer-gallery {
+        height: 95mm;
+        align-items: center;
+    }
+
+    .int-v3 .ultrasound .printer-gallery .pub-photo img {
+        height: 65mm;
+    }
+}
+
+@media screen and (max-width: 980px) {
+    .int-v3 .qr-link img {
+        width: 84px;
+        height: 84px;
+    }
+
+    .int-v3 .cover-bottom strong {
+        font-size: 21.6px;
+    }
+
+    .int-v3 .cover-scene {
+        margin-top: 10px;
+    }
+
+    .int-v3 .material-metrics {
+        display: grid;
+        gap: 28px;
+    }
+
+    .int-v3 .surgery .facts .antiglare-title {
+        font-size: 21px !important;
+    }
+
+    .int-v3 .surgery-brands .brand-gallery .pub-photo,
+    .int-v3 .surgery-brands .brand-gallery .sony-shot .pub-photo {
+        height: 175px;
+    }
+
+    .int-v3 .surgery-brands .brand-gallery .pub-photo img,
+    .int-v3 .surgery-brands .brand-gallery .sony-shot .pub-photo img {
+        height: 150px;
+        width: 100%;
+        object-fit: contain;
+        object-position: center;
+    }
+
+    .int-v3 .printer-gallery {
+        gap: 14px;
+        margin: 20px 0;
+    }
+
+    .int-v3 .printer-gallery .pub-photo img {
+        height: 160px;
+    }
+
+    .int-v3 .printer-gallery .pub-photo figcaption {
+        font-size: 12px;
+    }
+
+    .int-v3 .dicom .brand-line {
+        flex-wrap: nowrap;
+    }
+
+    .int-v3 .dicom .brand-line span {
+        font-size: 20px !important;
+    }
+
+    .int-v3 .rear-cover {
+        min-height: 0;
+    }
+
+    .int-v3 .rear-contact {
+        left: 8%;
+        right: 8%;
+        bottom: 7%;
+    }
+
+    .int-v3 .rear-company {
+        padding-bottom: 16px;
+        margin-bottom: 16px;
+    }
+
+    .int-v3 .rear-company strong {
+        font-size: 25px;
+    }
+
+    .int-v3 .rear-company span {
+        font-size: 12px;
+    }
+
+    .int-v3 .rear-contact-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        font-size: 15px;
+    }
+
+    .int-v3 .rear-phone,
+    .int-v3 .rear-site {
+        font-size: 19px;
+        margin-bottom: 5px;
+    }
+
+    .int-v3 .rear-contact address {
+        font-size: 13px;
+    }
+}
+
+/* A5 на страницу, A4 на разворот. Вёрстка экрана и пропорции содержимого сохранены. */
+@media print {
+    .int-v3 .catalog-pages > .spread-frame {
+        width: 1123px !important;
+        height: 210mm !important;
+        overflow: hidden;
+    }
+
+    .int-v3 .catalog-pages > .spread-frame > .int-spread {
+        width: 420mm !important;
+        height: 297mm !important;
+        zoom: 0.7070707071;
+        /* Небольшой запас только по горизонтали, рамка обрезает его по краю. */
+        transform: scaleX(1.0015) !important;
+        transform-origin: top left;
+    }
+
+    .int-v3 .catalog-pages > .spread-frame.single-frame {
+        width: 560px !important;
+        height: 210mm !important;
+    }
+
+    .int-v3 .catalog-pages > .spread-frame.single-frame > .single-spread {
+        width: 210mm !important;
+        height: 297mm !important;
+        zoom: 1;
+        transform: scale(0.7065, 0.7070707071) !important;
+        transform-origin: top left;
+    }
+}
+
+
+/* Первый и главный показатель — количество партнёров. */
+@media print, screen and (min-width: 981px) {
+    .int-v3 .experience .metric-partners .round-icon {
+        width: 30mm;
+        height: 30mm;
+    }
+
+    .int-v3 .experience .metric-partners .round-icon svg {
+        width: 22mm;
+        height: 22mm;
+    }
+
+    .int-v3 .experience .metric-partners strong {
+        font-size: 44pt;
+    }
+
+    .int-v3 .experience .metric-partners span {
+        font-size: 15pt;
+    }
+}
+
+@media screen and (max-width: 980px) {
+    .int-v3 .experience .metric-partners strong {
+        font-size: 48px;
+    }
+}
+
+
+/* V3.1 — подписи QR +20% и общая базовая линия названия принтера. */
+.int-v3 .qr-link span {
+    font-size: 120%;
+}
+
+.int-v3 .dicom .brand-line {
+    align-items: baseline;
+}
+
+/* V3.1 — точечные правки страниц 8 и 9. */
+.int-v3 #int-page-8 .hero-photo figcaption {
+    text-align: center;
+}
+
+/* Поля внутри исходных фотографий позволяют увеличить оба монитора
+   одинаково, сохранив их пропорции и расположение в двух колонках. */
+.int-v3 #int-page-9 .brand-gallery .pub-photo img {
+    width: 116%;
+    max-width: none;
+    margin-left: -8%;
+}
+
+@media print, screen and (min-width: 981px) {
+    .int-v3 #int-page-9 .brand-gallery {
+        height: 98mm;
+    }
+    .int-v3 #int-page-9 .brand-gallery .pub-photo {
+        height: 87mm;
+    }
+
+    .int-v3 #int-page-9 .brand-gallery .pub-photo img {
+        height: 78mm;
+    }
+}
+
+@media screen and (max-width: 980px) {
+    .int-v3 #int-page-9 .brand-gallery {
+        margin-top: 12px;
+    }
+
+    .int-v3 #int-page-9 .benefits {
+        margin-top: 16px;
+    }
+}
+
+/* V3.1 — уточнение показателя партнёров на странице 4.
+   Надпись не изменяет размеры блока и положение остальных элементов. */
+.int-v3 #int-page-4 .metric-partners strong {
+    position: relative;
+}
+
+.int-v3 #int-page-4 .metric-partners strong::before {
+    content: "Более";
+    position: absolute;
+    left: 0;
+    bottom: 100%;
+    margin-bottom: 1mm;
+    font-size: 12pt;
+    line-height: 1.15;
+    font-weight: 600;
+    letter-spacing: normal;
+}
+
+@media screen and (max-width: 980px) {
+    .int-v3 #int-page-4 .metric-partners strong::before {
+        font-size: 14px;
+        margin-bottom: 4px;
+    }
+}
+
+/* V3.1 — разворот для рукописных заметок, страницы 18–19.
+   Координаты в SVG соответствуют миллиметрам готовой страницы A5. */
+.int-v3 .int-page.notes-page {
+    background: #fff;
+    padding: 0;
+}
+.int-v3 .notes-layout {
+    width: 100%;
+    height: 100%;
+    display: block;
+    font-family: INT-OpenSans, 'Open Sans', Arial, sans-serif;
+    fill: var(--navy);
+}
+.int-v3 .notes-layout .eyebrow { font-size: 2.75px; font-weight: 700; letter-spacing: .34px; }
+.int-v3 .notes-layout .heading { font-size: 10.5px; font-weight: 700; letter-spacing: -.45px; }
+.int-v3 .notes-layout .label { font-size: 3.2px; font-weight: 600; }
+.int-v3 .notes-layout .accent { fill: var(--blue); }
+.int-v3 .notes-layout .ruling { fill: none; stroke: #aac7d7; stroke-width: .22; }
+.int-v3 .notes-layout .arc { fill: none; stroke: #91c6df; stroke-width: .36; }
+.int-v3 .notes-continuation .int-folio { justify-content: flex-end; }
+@media screen and (max-width: 980px) {
+    .int-v3 .int-page.notes-page { width: 100%; height: auto; min-height: 0; aspect-ratio: 148 / 210; }
+    .int-v3 .notes-page .int-folio { position: absolute; bottom: 0; margin: 0; height: 4.4%; padding: 0 7.62%; font-size: 2.3vw; }
+}
+@media print, screen and (min-width: 981px) {
+    /* Сохраняем высоту оглавления после добавления одной строки. */
+    .int-v3 .pub-contents .toc a { min-height: 12.8mm; }
+}
+
+/* Страница 18. Новые модели мониторов. */
+.int-v3 .future-models {
+    --heading-band-height: 61.38mm;
+    background-color: #fff;
+    background-image: var(--pattern-light);
+}
+.int-v3 .future-models::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: var(--heading-band-height);
+    background-color: var(--navy);
+    background-image: var(--pattern-dark);
+    background-position: top right;
+    background-size: 100% 297mm;
+    background-repeat: no-repeat;
+    pointer-events: none;
+}
+.int-v3 .future-models .page-header,
+.int-v3 .future-models h2 { color: #fff; }
+.int-v3 .future-models h2 { margin-bottom: 12mm; }
+.int-v3 .future-brand {
+    display: grid;
+    align-items: center;
+    column-gap: 5mm;
+}
+.int-v3 .future-ktc { grid-template-columns: 0.76fr 1.24fr; }
+.int-v3 .future-fsn {
+    grid-template-columns: 1.3fr 0.7fr;
+    border-top: .3mm solid #b7d4e4;
+    padding-top: 6mm;
+    margin-top: 7mm;
+}
+.int-v3 .future-photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+.int-v3 .future-data { min-width: 0; }
+.int-v3 .future-data h3 { font-size: 22pt; color: var(--blue); margin-bottom: 2mm; }
+.int-v3 .future-data .future-detail,
+.int-v3 .future-data .future-key { font-size: 11pt; color: #416277; }
+.int-v3 .future-data .future-detail { margin-bottom: 2mm; }
+.int-v3 .future-data .future-status { font-size: 12pt; margin: 2.5mm 0 1mm; }
+.int-v3 .future-specs {
+    width: 100%;
+    border: 0;
+    border-collapse: collapse;
+    font-family: inherit;
+    font-size: 12.5pt;
+    line-height: 1.17;
+    font-variant-numeric: tabular-nums;
+    color: var(--navy);
+    background: white;
+    margin: 0;
+}
+.int-v3 .future-specs th,
+.int-v3 .future-specs td {
+    padding: 1.35mm .7mm;
+    border: 0;
+    border-bottom: .2mm solid #c8dce8;
+    text-align: center;
+    white-space: nowrap;
+}
+.int-v3 .future-specs thead th {
+    font-size: 10pt;
+    font-weight: 600;
+    color: #36556b;
+    background: var(--ice);
+}
+.int-v3 .future-specs th:first-child { text-align: left; }
+.int-v3 .future-specs strong {
+    display: inline-block;
+    padding: 0 1mm;
+    background: var(--ice);
+    color: var(--blue);
+}
+@media screen and (max-width: 980px) {
+    .int-v3 .future-models {
+        --heading-band-height: 0px;
+        background: #fff;
+    }
+    .int-v3 .future-models .page-header,
+    .int-v3 .future-models h2 {
+        background: var(--navy);
+        margin: 0 -22px;
+        padding: 12px 22px;
+    }
+    .int-v3 .future-models .page-header { margin-top: -24px; }
+    .int-v3 .future-models h2 { margin-bottom: 18px; }
+    .int-v3 .future-brand { grid-template-columns: 1fr; gap: 10px; }
+    .int-v3 .future-photo { max-height: 145px; }
+    .int-v3 .future-fsn .future-photo { grid-row: 1; }
+    .int-v3 .future-data h3 { font-size: 24px; }
+    .int-v3 .future-specs { font-size: clamp(11px, 3vw, 15px); }
+    .int-v3 .future-specs thead th { font-size: clamp(10px, 2.7vw, 13px); }
+    .int-v3 .future-specs th, .int-v3 .future-specs td { padding: 6px 2px; }
+}
+
+/* Двенадцать строк оглавления занимают ту же высоту, что прежние одиннадцать. */
+@media print, screen and (min-width: 981px) {
+    .int-v3 .pub-contents .toc a { min-height: 11.7mm; }
+}
+
+.int-v3 .catalog-toolbar .catalog-print-actions {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    max-width: 100%;
+}
+
+/* Постраничный макет. Отражение вокруг каждой линии реза сохраняет цвет
+   и фазу узора; в углах отражаем по обеим осям. */
+@page int-catalog-press {
+    size: 154mm 216mm;
+    margin: 0 -0.3mm -0.3mm 0;
+}
+
+.int-v3.press-pages .catalog-pages > .spread-frame.single-frame {
+    page: int-catalog-press;
+    position: relative;
+    overflow: hidden;
+    width: 154.3mm !important;
+    height: 216.3mm !important;
+    padding: 0;
+}
+.int-v3.press-pages .press-tile {
+    position: absolute;
+    top: 3mm;
+    left: 3mm;
+    width: 148mm;
+    height: 210mm;
+    overflow: hidden;
+    transform-origin: var(--edge-x, center) var(--edge-y, center);
+    transform: scale(var(--flip-x, 1), var(--flip-y, 1));
+}
+.int-v3.press-pages .press-tile.left   { --edge-x: left;   --flip-x: -1; }
+.int-v3.press-pages .press-tile.right  { --edge-x: right;  --flip-x: -1; }
+.int-v3.press-pages .press-tile.top    { --edge-y: top;    --flip-y: -1; }
+.int-v3.press-pages .press-tile.bottom { --edge-y: bottom; --flip-y: -1; }
+.int-v3.press-pages .press-tile > .int-spread.single-spread {
+    width: 210mm !important;
+    height: 297mm !important;
+    zoom: 1;
+    transform: scale(0.7065, 0.7070707071) !important;
+    transform-origin: top left;
+}
+
+/* Одна плашка на всю ширину: линия между синим и белым остаётся
+   непрерывной и не зависит от округления координат зеркальных фрагментов. */
+.int-v3.press-pages .spread-frame.press-band::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: calc(3mm + var(--press-band-height, 62.44mm) * 0.7070707071);
+    background: var(--navy);
+}
+.int-v3.press-pages .press-band-clinical { --press-band-height: 61.78mm; }
+.int-v3.press-pages .press-band-short { --press-band-height: 61.38mm; }
+.int-v3.press-pages .spread-frame { background: white; }
+.int-v3.press-pages .spread-frame.press-dark { background: var(--navy); }
+
+/* Слой линий — в исходном масштабе разворота, поверх фона, под контентом.
+   Обрезку выполняет только внешний край листа с вылетами. */
+.int-v3.press-pages .press-art {
+    position: absolute;
+    left: 3mm;
+    top: 3mm;
+    width: 210mm;
+    height: 297mm;
+    display: block;
+    overflow: visible;
+    transform: scale(0.7065, 0.7070707071);
+    transform-origin: top left;
+    pointer-events: none;
+}
+.int-v3.press-pages .press-cover-paint { left: 0; top: 0; }
+.int-v3.press-pages .press-notes-arcs .arc { fill: none; stroke: #91c6df; stroke-width: .36; }
+.int-v3.press-pages .press-footer-fill {
+    position: absolute;
+    inset: calc(3mm + 284mm * 0.7070707071) 0 0;
+    background: var(--navy);
+}
+.int-v3.press-pages .press-content .single-spread,
+.int-v3.press-pages .press-content .int-page,
+.int-v3.press-pages .press-content .future-models::before,
+.int-v3.press-pages .press-content .int-folio { background: transparent; }
+
+@media screen {
+    .int-pdf-view { margin: 0; background: #fff; }
+    .int-pdf-view .catalog-pages { display: none; }
+    .int-pdf-view .int-print-status { overflow-wrap: anywhere; max-width: 100%; }
+    .int-pdf-view .catalog-toolbar button:disabled { opacity: .6; cursor: wait; }
+}
+
+@media print {
+    .int-pdf-view .rear-company { font-size: 12pt; }
+}
