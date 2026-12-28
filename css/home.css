@@ -548,6 +548,7 @@
  .offer .hotspot.paper-point span{width:80px;white-space:normal;text-align:center;line-height:1.18;padding:3px 5px;bottom:calc(50% + var(--paper-y) - 100cqh + 3px)}
 }
 @media(max-width:365px){
+ .offer.dual:only-child .stage{max-width:calc(100% - 172px)}
  .offer .hotspot.paper-point span{bottom:calc(50% + var(--paper-y) - 100cqh - 3px)}
  .hero .uses{grid-template-columns:1.03fr 1fr 1.2fr}
  .hero .uses a{font-size:12px;padding:0 2px;letter-spacing:-.02em}
