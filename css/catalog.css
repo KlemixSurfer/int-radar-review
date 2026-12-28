@@ -12,8 +12,9 @@ main{padding-bottom:76px}
 .tags [data-reset]{background:none;color:var(--blue)}
 .results-head{justify-content:space-between;margin:23px 0 15px}
 #result{font-size:var(--subhead);letter-spacing:-.015em}
-#filters{margin:0 0 0 auto;border-radius:0;height:100dvh;width:min(100%,460px);padding-bottom:0}
-#filters[open]{display:flex;flex-direction:column}
+#filters{margin:0 auto 0 0;border-radius:0;height:100dvh;width:min(100%,460px);padding-bottom:0}
+#filters[open]{display:flex;flex-direction:column;animation:open-filters .18s ease-out}
+@keyframes open-filters{from{opacity:.45;transform:translateX(-24px)}}
 #options{overflow-y:auto;flex:auto;overscroll-behavior:contain;padding-right:8px}
 #filters details{border-top:1px solid var(--line);padding-block:12px}
 #filters details>div{display:grid;grid-template-columns:repeat(2,1fr);gap:7px 8px;margin:8px 0}
