@@ -122,7 +122,7 @@
  .equipment-table th span{margin:0}
  .equipment-table tbody td{padding:12px;border-top:0}
 }
-.about-models img{width:clamp(60px,6vw,85px);height:58px;margin-right:6px;object-fit:contain}
+.info-models summary img{width:clamp(60px,6vw,85px);height:58px;margin-right:6px;object-fit:contain}
 .about-models details:first-child summary{padding-top:0}
 .record-links{padding:6px 0 18px;display:flex;flex-wrap:wrap;gap:6px 16px}
 
@@ -198,7 +198,7 @@
  .info-quick span{margin-block:6px}
  .info-models summary{gap:8px}
  .info-models summary small{font-size:14px}
- .about-models img{width:47px;height:42px}
+ .info-models summary img{width:47px;height:42px}
  .scan{font-size:12px}
 }
 
