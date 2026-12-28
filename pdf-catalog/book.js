@@ -4,11 +4,9 @@ var book=document.getElementById('int-catalog-v3');
 if(!book)return;
 var printMode = book.dataset.printMode;
 function resizeBook(){
- var mobile=window.matchMedia('(max-width:980px)').matches;
  var available=Math.max(0,book.clientWidth-24);
  book.querySelectorAll('.spread-frame').forEach(function(frame){
   var spread=frame.querySelector('.int-spread');
-  if(mobile){spread.style.transform='';frame.style.height='';frame.style.width='';return;}
   // Обложки — 210 мм, развороты — 420 мм; масштаб у всех листов общий.
   var pageWidth=Number(frame.getAttribute('data-page-width'))||420;
   var scale=Math.min(1,available/(420*96/25.4));
@@ -18,8 +16,7 @@ function resizeBook(){
  });
 }
 if (!printMode) {
-    if (window.ResizeObserver) new ResizeObserver(resizeBook).observe(book);
-    else window.addEventListener('resize', resizeBook);
+    window.addEventListener('resize', resizeBook);
     resizeBook();
     return;
 }

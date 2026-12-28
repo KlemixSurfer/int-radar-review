@@ -20,7 +20,7 @@
  .int-v3 :is(h2,h3) {text-wrap:wrap}
  .int-v3 {width:calc(100% + 24px);margin-inline:-12px}
  .int-v3 .catalog-pages {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 0;padding:0;background:transparent}
- .int-v3 .spread-frame {grid-column:1/-1;overflow:hidden;border-radius:12px;margin:0 auto;box-shadow:0 1px 4px #0329561c}
+ .int-v3 .spread-frame {grid-column:1/-1;max-width:100%;overflow:hidden;border-radius:12px;margin:0 auto;box-shadow:0 1px 4px #0329561c}
  .int-v3 .spread-frame:first-of-type {grid-area:1/1;align-self:center;justify-self:start;margin-inline:12px 0}
  .int-v3 .pdf-index {
     grid-area:1/2;display:flex;flex-direction:column;
@@ -62,27 +62,13 @@
  .pdf-help {margin:12px 0 18px;gap:5px 20px}
  .pdf-help>p {flex-basis:100%}
  .pdf-help .pdf-toc {display:inline-flex;min-height:40px;font-size:15px}
- .int-v3 {width:100%;margin:0}
+ /* Сохраняем поля 12 + 12 px, которые учитывает resizeBook на компьютере. */
  .int-v3 .pdf-index {display:none}
- .int-v3 .catalog-pages,.int-v3 .int-spread {display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
- .int-v3 .spread-frame,.int-v3 .spread-frame:first-of-type {box-shadow:none;overflow:visible;border-radius:0;margin:0}
- .int-v3 .int-spread {background:transparent}
- .int-v3 .int-page {border-radius:12px;box-shadow:0 1px 4px #0329561c}
- .int-v3 .back {display:block}
- .int-v3 .back-contact {margin-top:24px;gap:8px}
- .int-v3 .back-contact a {font-size:23px}
- .int-v3 .back-contact a:first-child {font-size:30px}
- .int-v3 .company .brand-cloud {display:flex;flex-wrap:wrap}
- .int-v3 #int-page-9 .brand-gallery .pub-photo img {width:100%;margin-left:0}
- .int-v3 .cover .qr-link {bottom:auto}
- .int-v3 .clinical-scene {height:auto;display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:8px;align-items:center}
- .int-v3 .clinical-scene>img {width:100%;height:auto;max-height:280px}
- .int-v3 .clinical-inset {position:static;width:100%;padding:0}
- .int-v3 .clinical-inset img {height:auto;max-height:168px;margin:0 auto}
- .int-v3 :is(.surgery,.diagnostic,.clinical,.ultrasound,.dicom) :is(.page-header,h2) {
-    margin-inline:-22px;padding:12px 22px;color:white;background:var(--navy)
- }
- .int-v3 :is(.surgery,.diagnostic,.clinical,.ultrasound,.dicom) .page-header {margin-block:-24px 0}
+ .int-v3 .catalog-pages {grid-template-columns:minmax(0,1fr);row-gap:16px;-webkit-text-size-adjust:none;text-size-adjust:none}
+ .int-v3 .spread-frame {border-radius:4px;overflow:clip}
+ .int-v3 .spread-frame:first-of-type {justify-self:center;margin:0 auto}
+ .int-pdf-view .int-v3 {font-size:16px}
+ .int-v3 .pdf-print-panel button {font-size:14px;padding:10px 14px}
 }
 @media screen and (max-width:620px) {
  .pdf-page {padding-bottom:36px}
@@ -96,15 +82,6 @@
 @media screen and (max-width:460px) {
  .pdf-actions {grid-template-columns:1fr}
  .pdf-actions .button {min-height:44px}
- .int-v3 .brand-sign img {width:68px;height:68px}
- .int-v3 .brand-sign strong {font-size:clamp(24px,7vw,31px)}
- .int-v3 .back-copy h2,.int-v3 .cover h2,.int-v3 .int-page h2 {font-size:clamp(24px,7vw,31px)}
- .int-v3 .pub-pair {grid-template-columns:82px minmax(0,1fr);gap:10px}
- .int-v3 .pub-pair h3,.int-v3 .direction-list h3 {font-size:clamp(17px,4.8vw,20px)}
- .int-v3 .pair-photos {width:82px}
- .int-v3 .direction-photo {width:82px}
- .int-v3 .pair-photos.recorder .device {width:82px}
- .int-v3 .surgery .facts {display:grid}
 }
 @media print {
  body > :not(main),.pdf-page > :not(#int-catalog-v3),.int-v3 .pdf-index,.int-v3 .pdf-print-panel {display:none!important}

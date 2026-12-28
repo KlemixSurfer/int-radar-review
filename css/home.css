@@ -31,15 +31,17 @@
 .company,.sale{display:flex;align-items:center;justify-content:space-between;gap:6%}
 .company>div{width:48%}
 .company p,.sale p{color:#375370;font-size:var(--body);line-height:1.6;margin-top:17px;max-width:60ch}
-.sale{padding:clamp(22px,2.45vw,38px);gap:24px;border:2px solid var(--navy);border-radius:18px;margin-bottom:clamp(35px,4vw,62px)}
-.sale span{display:block;text-transform:uppercase;font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--blue);margin-bottom:10px}
+.sale{padding:clamp(22px,2.45vw,38px);gap:24px;border:2px solid var(--navy);border-radius:18px}
+.sale .sale-mobile{display:none}
+.sale .sale-label{display:block;text-transform:uppercase;font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--blue);margin-bottom:10px}
 .sale h2{font-size:clamp(23px,1.85vw,29px);line-height:1.26;letter-spacing:-.03em}
 .sale p{margin:9px 0 18px;font-size:15px;max-width:none}
 .sale ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px 0}
 .sale li{font-size:14px;line-height:1.35;font-weight:600}
 .sale li+li{padding-left:16px;border-left:1px solid #94b2ca;margin-left:16px}
 .sale .button{flex:none}
-.sale+.offers{margin:0 auto}
+.popular+.offers{margin:0 auto}
+.offers+.sale{margin-top:clamp(35px,4vw,62px)}
 @media(max-width:1160px){
  .sale ul{display:grid;grid-template-columns:auto auto;justify-content:start}
  .sale li:nth-child(odd){margin-left:0;padding-left:0;border:0}
@@ -77,12 +79,6 @@
  .popular{padding-block:34px}
  .popular .section-head{align-items:baseline;row-gap:5px}
  .section-head h2{font-size:26px}
- .sale{gap:18px;align-items:start;flex-direction:column;padding:22px 18px}
- .sale span{font-size:12px;letter-spacing:.09em}
- .sale h2{font-size:21px}
- .sale ul{display:block}
- .sale li,.sale li+li{line-height:1.8;border:0;margin-left:0;padding:0}
- .sale .button{width:100%}
  .company{flex-direction:column;align-items:start;gap:26px}
  .company>div,.company>img{width:100%}
  .company>img{aspect-ratio:1.5}
@@ -520,6 +516,18 @@
  .offer.dual:only-child .offer-caption{width:56%}
  .offer.dual:only-child .stage{height:82%;margin:0}
  .offer.dual:before{opacity:.5}
+ .offers+.sale{margin-top:24px}
+ .sale{position:relative;isolation:isolate;overflow:hidden;flex-direction:column;align-items:stretch;gap:18px;padding:clamp(18px,5vw,28px);border:none;border-radius:14px;background:linear-gradient(110deg,#032956 36%,#114b7c);color:white}
+ .sale .sale-label,.sale h2 span:first-child,.sale p:not(.sale-mobile),.sale ul,.sale .button span:first-child{display:none}
+ .sale .sale-mobile{display:block}
+ .sale .sale-art{position:absolute;z-index:-1;top:0;right:0;width:clamp(108px,34vw,160px);height:auto;color:#acddff;pointer-events:none;mask-image:linear-gradient(#000 60%,transparent 76%)}
+ .sale h2{font-size:clamp(22px,6vw,28px);line-height:1.14;max-width:calc(100% - 88px);text-wrap:balance}
+ .sale p.sale-mobile{font-size:15px;line-height:1.45;max-width:51ch;margin:12px 0 0;color:#e1f1ff;text-wrap:pretty}
+ .sale p.sale-mobile span{display:block}
+ .sale .button{background:white;color:var(--navy);font-size:16px;gap:12px}
+ .sale .button::after{content:"";width:8px;height:8px;transform:rotate(45deg);border:solid currentColor;border-width:1.7px 1.7px 0 0}
+ .sale .button:hover,.sale .button:active{background:var(--ice)}
+ .sale .button:focus-visible{outline-color:white}
  .dealer-arcs{opacity:.48;mask-image:linear-gradient(black 8%,transparent 60%);height:142px}
  .dealers p{margin-block:12px 20px}
  .dealers .actions{gap:10px 18px}
@@ -560,6 +568,7 @@
  .popular .section-head h2{font-size:21px}
 }
 @media(min-width:550px) and (max-width:760px){
+ .sale p.sale-mobile{max-width:calc(100% - 108px)}
  .hero+.offers .offer{min-height:204px;padding-inline:24px}
  .hero+.offers .offer .stage{width:45%;max-width:262px}
  .hero+.offers .offer.rtf .stage{right:4%;max-width:242px}
