@@ -222,9 +222,24 @@ document.addEventListener('int-cookies-change',({detail})=>{
 });
 const closeSvg=$('#quote [data-close]').innerHTML;
 
+// Only used to decide whether to highlight a row. Display text, stored
+// attributes and CSV cells always retain the manufacturer's original spelling.
+function specEquivalent(value) {
+  return value.trim().replace(/["«»“”]/g,'"')
+    .replace(/(\d)\s*[xх×]\s*(?=\d)/g,'$1×')
+    .replace(/(\d)\s*:\s*(?=\d)/g,'$1:')
+    .replace(/(\d)\s*(?:–|…|-)\s*(?=[+]?\d)/g,'$1–')
+    .replace(/(\d)[.](\d+)(?=\s*(?:мм|кг|кд|мс|млн|млрд|Вт|″))/g,'$1,$2')
+    .replace(/(\d)\s*(?:℃|°[CС]|градусов [CС])/g,'$1°C')
+    .replace(/(\d)\s*(Вт|В|мм|кг|мс)(?=\s|$|[.,)])/g,'$1 $2')
+    .replace(/(\d)\s+%/g,'$1%').replace(/без конденсата/g,'без конденсации')
+    .replace(/^относительная влажность /i,'').replace(/ \(без конденсации\)/g,', без конденсации')
+    .replace(/\s+/g,' ');
+}
+if (typeof module !== 'undefined' && module.exports) module.exports=specEquivalent;
+
 function renderComparison(){
  const list=pairs.map(model);
- const keys=[...new Set(list.flatMap(p=>Object.keys(p.specs)))];
  const box=$('.contents',comparison);
  if(!list.length){
   box.innerHTML='<p>Выберите модели для сравнения с помощью значка со столбиками на карточках товаров.</p><a class="more" href="/int-radar-review/catalog/">В каталог</a>';
@@ -232,13 +247,19 @@ function renderComparison(){
   let differences=0;
   const plain=escHTML;
   const row=(title,values)=>{
-    const different=new Set(values).size>1;
+    const different=new Set(values.map(specEquivalent)).size>1;
     if(different)differences++;
     return `<tr class="${different?'different':''}"><th scope="row">${plain(title)}</th>${values.map(v=>`<td>${plain(v||'—')}</td>`).join('')}</tr>`;
   };
-  const body=keys.map(k=>row(k,list.map(p=>p.specs[k]))).join('')+row('Поставка',list.map(p=>p.status));
-  const extra=[...new Set(list.flatMap(p=>Object.keys(p.moreSpecs)))]
-    .map(k=>row(k,list.map(p=>p.moreSpecs[k]||'—'))).join('');
+  let body='',extra='';
+  for(const {key,name,main} of compareFields){
+    const values=list.map(p=>p.moreSpecs[key]??'—');
+    if(values.every(value=>value==='—'))continue;
+    const html=row(name,values);
+    if(main)body+=html;
+    else extra+=html;
+  }
+  body+=row('Поставка',list.map(p=>p.status));
   const only=$('.only-diff input',box)?.checked;
   const expanded=$('[data-details]',box)?.dataset.full==='true';
   box.innerHTML=`<div class="compare-tools">
