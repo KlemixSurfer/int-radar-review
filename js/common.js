@@ -8,6 +8,91 @@ function escHTML(value){return String(value).replaceAll('&','&amp;').replaceAll(
 const catalogById=new Map(products.map(p=>[p.id,p]));
 const model=id=>catalogById.get(String(id));
 
+// Always start with optional features off. The decision contains no visitor ID or form data.
+const intCookies=(()=>{
+ const key='int-cookie-choice-v1', day=86400000;
+ const banner=$('.cookie-bar'), panel=$('#cookie-options');
+ if($('.privacy'))banner.classList.add('in-page');
+ const names=['selection','maps','analytics','recording'];
+ const fields=Object.fromEntries(names.map(n=>[n,$('input[name="'+n+'"]',panel)]));
+ const today=()=>Math.floor(Date.now()/day);
+ function read(){
+  try{
+   const value=JSON.parse(localStorage.getItem(key));
+   if(value && Number.isInteger(value.until) && value.until>today() && value.until<=today()+365 &&
+      names.every(n=>typeof value[n]==='boolean') && (!value.recording||value.analytics))return value;
+   if(value!==null)localStorage.removeItem(key);
+  }catch{/* A private window can block storage. */}
+  return null;
+ }
+ let decision=read(), temporary=false, timer;
+ function allows(name){return !!decision && decision.until>today() && decision[name]===true}
+ function space(){
+  const height=banner.hidden||banner.classList.contains('in-page')?0:Math.ceil(innerHeight-banner.getBoundingClientRect().top)+12;
+  document.documentElement.style.setProperty('--cookie-space',height+'px');
+ }
+ function render(){
+  clearTimeout(timer);
+  banner.hidden=!!decision;
+  if(!allows('selection')){
+   try{localStorage.removeItem('int-selection-v1')}catch{}
+   for(const name of ['company','note'])try{sessionStorage.removeItem('int-draft-'+name)}catch{}
+  }
+  if(decision)timer=setTimeout(sync,Math.min(day,decision.until*day-Date.now()+20));
+  space();
+ }
+ function apply(value,chosenHere=false){
+  if(JSON.stringify(decision)===JSON.stringify(value))return;
+  const previous=decision;
+  if(panel.open)panel.close();
+  decision=value;
+  render();
+  document.dispatchEvent(new CustomEvent('int-cookies-change',{detail:{previous,chosenHere}}));
+ }
+ function sync(){
+  if(temporary && decision?.until>today())return;
+  temporary=false;
+  apply(read());
+ }
+ function choose(test){
+  const value={until:today()+365};
+  for(const name of names)value[name]=test(name);
+  value.recording=value.analytics && value.recording;
+  try{localStorage.setItem(key,JSON.stringify(value));temporary=false}
+  catch{temporary=true}
+  if(panel.open)panel.close();
+  apply(value,true);
+  if(temporary)notify('Браузер не разрешил сохранить выбор. Он действует на этой странице.');
+ }
+ function configure(){
+  for(const name of names)fields[name].checked=allows(name);
+  fields.recording.disabled=!fields.analytics.checked;
+  panel.showModal();
+  $('#cookie-options-title').focus({preventScroll:true});
+  panel.scrollTop=0;
+ }
+ fields.analytics.addEventListener('change',()=>{
+  fields.recording.disabled=!fields.analytics.checked;
+  if(!fields.analytics.checked)fields.recording.checked=false;
+ });
+ for(const button of $$('[data-cookies-settings]')){
+  button.hidden=false;
+  button.addEventListener('click',configure);
+ }
+ for(const button of $$('[data-cookies-none]'))button.addEventListener('click',()=>choose(()=>false));
+ $('[data-cookies-all]',banner).addEventListener('click',()=>choose(()=>true));
+ $('[data-cookies-save]',panel).addEventListener('click',()=>choose(n=>fields[n].checked));
+ window.addEventListener('storage',event=>{
+  if(event.key===key||event.key===null){temporary=false;sync()}
+ });
+ window.addEventListener('pageshow',sync);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
+ window.addEventListener('resize',space);
+ if('ResizeObserver' in window)new ResizeObserver(space).observe(banner);
+ render();
+ return {allows};
+})();
+
 // Derived data is served by the same site, including from the offline ZIP.
 const scriptsBase = new URL('.', document.currentScript.src);
 const loadingData = new Map();
@@ -94,6 +179,7 @@ function notify(message,panel){
 const quote=$('#quote'),comparison=$('#comparison');
 let basket={},pairs=[];
 function restore(){
+ if(!intCookies.allows('selection')){mark();return}
  try{
   const saved=JSON.parse(localStorage.getItem('int-selection-v1')||'{}');
   basket=Object.fromEntries(Object.entries(saved.basket||{}).filter(([id,n])=>model(id)&&!model(id).archive&&Number.isInteger(n)&&n>0&&n<=9999));
@@ -102,7 +188,10 @@ function restore(){
  mark();
 }
 function save(){
- try{localStorage.setItem('int-selection-v1',JSON.stringify({basket,pairs}))}catch{}
+ if(intCookies.allows('selection'))try{
+  if(pairs.length||Object.keys(basket).length)localStorage.setItem('int-selection-v1',JSON.stringify({basket,pairs}));
+  else localStorage.removeItem('int-selection-v1');
+ }catch{}
  mark();
 }
 function mark(){
@@ -124,7 +213,13 @@ function mark(){
 }
 restore();
 window.addEventListener('pageshow',e=>{if(e.persisted)restore()});
-window.addEventListener('storage',restore);
+window.addEventListener('storage',e=>{if(e.key==='int-selection-v1'||e.key===null)restore()});
+document.addEventListener('int-cookies-change',({detail})=>{
+ if(intCookies.allows('selection')&&!detail.previous?.selection){
+  if(detail.chosenHere)save();
+  else restore();
+ }
+});
 const closeSvg=$('#quote [data-close]').innerHTML;
 
 function renderComparison(){
@@ -282,6 +377,79 @@ document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&mobileSearch.getAttribute('aria-expanded')==='true'){mobileSearch.focus({preventScroll:true});hideMobileSearch()}
 });
 compactBar();
+
+// One production counter. Never load it on GitHub, local copies, errors or private pages.
+(()=>{
+ const id=101179068;
+ if(!['https://intmsk.ru','https://www.intmsk.ru'].includes(location.origin)||
+    $('meta[name="int-preview"],link[href$="/errors.css"]'))return;
+ const query=new URLSearchParams(location.search);
+ const filter=new URLSearchParams(location.hash.startsWith('#f=')?location.hash.slice(3):'');
+ const searching=['q','s','model','search','search_term'].some(k=>query.has(k)||filter.has(k));
+ const optOut='disableYaCounter'+id;
+ let mode='off', tag;
+ function purge(){
+  // Remove only first-party Metrica keys. Third-party storage belongs to its own origin.
+  const owned=name=>/^_+ym(?:_|$)/.test(name)||name.startsWith('_ym'+id+'_');
+  for(const area of ['localStorage','sessionStorage']){
+   try{for(const k of Object.keys(window[area]))if(owned(k))window[area].removeItem(k)}catch{}
+  }
+  try{
+   for(const cookie of document.cookie.split(';')){
+    const name=cookie.trim().split('=')[0];
+    if(!owned(name))continue;
+    for(const domain of ['','; Domain=intmsk.ru','; Domain='+location.hostname]){
+     document.cookie=name+'=; Max-Age=0; Path=/; Secure; SameSite=Lax'+domain;
+    }
+   }
+  }catch{}
+ }
+ function stop(){
+  window[optOut]=true;
+  if(mode!=='off'){
+   if(Array.isArray(window.ym?.a))window.ym.a=window.ym.a.filter(args=>args[0]!==id);
+   try{window.ym?.(id,'destruct')}catch{}
+  }
+  mode='off';
+  purge();
+ }
+ function refresh(){
+  const desired=!intCookies.allows('analytics')?'off':intCookies.allows('recording')?'record':'stats';
+  if(desired==='off'){stop();return}
+  if(searching||mode===desired)return;
+  if(mode!=='off')stop();
+  window[optOut]=false;
+  // Exclude all user input, search suggestions, quote summaries and error text.
+  for(const node of $$('#quote,.search,.suggest,[data-contact-map]'))node.classList.add('ym-hide-content');
+  for(const input of $$('input,textarea'))input.classList.add('ym-disable-keys');
+  if(!window.ym){
+   const queue=function(){(queue.a=queue.a||[]).push(arguments)};
+   queue.l=Date.now();
+   window.ym=queue;
+  }
+  mode=desired;
+  // Only known page paths. Query strings, fragments and referrer paths may contain user data.
+  let referrer='';
+  try{referrer=new URL(document.referrer).origin+'/'}catch{}
+  window.ym(id,'init',{webvisor:mode==='record',clickmap:false,trackLinks:false,trackHash:false,
+   accurateTrackBounce:true,ecommerce:false,url:location.origin+location.pathname,referrer});
+  if(!tag){
+   tag=document.createElement('script');
+   tag.async=true;
+   tag.referrerPolicy='no-referrer';
+   tag.src='https://mc.yandex.ru/metrika/tag.js';
+   tag.onerror=()=>{stop();tag.remove();tag=null};
+   document.head.append(tag);
+  }
+  if($('.detail [data-pair]'))goal('product_view');
+ }
+ function goal(name){
+  if(mode!=='off'&&intCookies.allows('analytics'))window.ym?.(id,'reachGoal',name);
+ }
+ document.addEventListener('int-quote-success',()=>goal('quote_sent'));
+ document.addEventListener('int-cookies-change',refresh);
+ refresh();
+})();
 
 // Enhance existing footer links on phones only. Without JS all links remain visible.
 (()=>{

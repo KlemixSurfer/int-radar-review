@@ -2,20 +2,29 @@
 (() => {
   const map = document.querySelector('[data-contact-map] .int-map');
   if (!map) return;
-  const frame = map.querySelector('iframe');
+  const placeholder = map.querySelector('.map-choice');
   const selectPlace = () => {
     const repair = document.querySelector('#place-service').checked;
     const place = repair ? 'repair' : 'office';
-    if (map.dataset.place === place) return;
-    const value = 'constructor:' + map.dataset[place];
-    const url = new URL(frame.src);
-    url.searchParams.set('um', value);
+    const old = map.querySelector('iframe');
     map.dataset.place = place;
+    const enabled = typeof intCookies !== 'undefined' && intCookies.allows('maps');
+    placeholder.hidden = enabled;
+    if (!enabled) {
+      old?.remove();
+      return;
+    }
+    const frame = old || map.querySelector('template').content.querySelector('iframe').cloneNode();
+    const url = new URL(frame.dataset.url);
+    url.searchParams.set('um', 'constructor:' + map.dataset[place]);
     frame.title = 'Яндекс Карты. ' + (repair ? 'Сервисный центр ИНТ' : 'Офис ИНТ');
-    frame.src = url.href;
+    if (frame.src !== url.href) frame.src = url.href;
+    if (!old) map.append(frame);
   };
   document.querySelector('.contact-switch').addEventListener('change', selectPlace);
+  document.addEventListener('int-cookies-change', selectPlace);
   window.addEventListener('pageshow', selectPlace);
+  selectPlace();
 
   const copy = document.querySelector('[data-requisites]');
   if (!copy) return;

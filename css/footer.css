@@ -121,6 +121,16 @@
  .footer-c .foot-pulse svg:last-child{grid-column:2;justify-self:end}
 }
 
+.site-footer .legal [data-cookies-settings]{text-align:left;min-height:42px}
+@media(min-width:760px){
+ .site-footer .legal{grid-template-columns:auto auto auto auto auto;gap:18px;padding-block:12px;font-size:13px}
+ .site-footer .legal :is(a,button){display:flex;align-items:center;min-height:42px}
+}
+@media(min-width:760px) and (max-width:1179px){
+ .site-footer .legal{grid-template-columns:1fr 1.35fr .8fr 1fr;gap:4px 20px}
+ .site-footer .legal span{grid-column:1/-1;grid-row:2}
+}
+
 @media(max-width:759px){
  .site-footer{--body:clamp(14px,3.75vw,16px);font-size:var(--body)}
  .site-footer .container{max-width:560px}

@@ -27,12 +27,15 @@
 #quote #feedback:not(:empty){font-size:14px;font-weight:600;line-height:1.5;margin-top:12px;color:var(--navy)}
 #quote #feedback[data-error=true]{color:#942b23}
 .preview-note{margin-top:14px}
-#consent-text{width:min(100%,650px)}
+#consent-text{width:min(100%,650px);overflow-wrap:anywhere}
 #consent-text h2{font-size:22px}
 #consent-text .consent-document,#consent-text .consent-document a{color:#000}
 #consent-text h3{font-size:17px;line-height:1.35;margin:17px 0 8px}
 #consent-text p{font-size:15px;line-height:1.6;margin-bottom:16px}
 @media(max-width:650px){
+ #consent-text .panel-top{position:sticky;top:-20px;z-index:1;background:white;margin:-20px -2px 18px;padding:14px 0 8px;border-bottom:1px solid var(--line)}
+ #consent-text h2{font-size:19px;line-height:1.35}
+ #consent-text p{font-size:16px}
  #quote{padding:18px 17px}
  #quote .actions{display:grid;grid-template-columns:1fr 1fr}
  #send{grid-column:1/-1}

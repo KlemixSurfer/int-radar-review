@@ -91,8 +91,8 @@ $('#email').hidden=true;
 const drafts=[];
 function draftKey(field){return 'int-draft-'+field.id}
 for(const field of drafts){
- try{field.value=sessionStorage.getItem(draftKey(field))||''}catch{}
- field.addEventListener('input',()=>{try{sessionStorage.setItem(draftKey(field),field.value)}catch{}});
+ if(intCookies.allows('selection'))try{field.value=sessionStorage.getItem(draftKey(field))||''}catch{}
+ field.addEventListener('input',()=>{if(intCookies.allows('selection'))try{sessionStorage.setItem(draftKey(field),field.value)}catch{}});
 }
 quote.addEventListener('input',e=>{
  if(e.target.id)clearError(e.target);

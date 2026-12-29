@@ -91,6 +91,13 @@
  .contact-mail a{justify-self:start}
 }
 
+.map-choice{height:100%;width:100%;background:#e8f1fa;border:1px solid #b5cce0;border-radius:var(--corner);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;text-align:center;padding:20px}
+.map-choice svg{width:48px;height:48px;color:var(--blue)}
+.map-choice p{font-size:21px;font-weight:600}
+.map-choice span{max-width:33ch;color:#415f7a;font-size:15px;text-wrap:balance}
+.map-choice .button{margin-top:6px;font-size:15px}
+@media(max-width:360px){.map-choice{gap:9px;padding:14px}.map-choice svg{width:38px;height:38px}}
+
 @media(max-width:760px){
  .contact-title{margin-bottom:16px;align-items:center;gap:6px 10px}
  .contact-title h1{font-size:clamp(26px,7vw,34px)}
