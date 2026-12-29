@@ -29,6 +29,34 @@ function clearError(input){
  input.removeAttribute('aria-describedby');
  document.getElementById(input.id+'-error')?.remove();
 }
+function fieldError(input,message){
+ clearError(input);
+ const error=document.createElement('span');
+ error.textContent=message;
+ error.id=input.id+'-error';
+ error.className='field-error';
+ input.setAttribute('aria-invalid','true');
+ input.setAttribute('aria-describedby',error.id);
+ if(input===consent)input.nextElementSibling.append(error);
+ else input.after(error);
+}
+function quoteFieldIssue(field,value){
+ if(field==='email'){
+  if(/@(example\.(com|org|net)|[^@]+\.(test|invalid|example|localhost))$|^test\d*@test\.(ru|com|net|org)$/i.test(value))
+   return 'Укажите рабочий адрес, на который можно отправить КП.';
+  return '';
+ }
+ const links=value.match(/(?:https?:\/\/|www\.)\S+/giu)||[];
+ const prose=field==='comment'?value.replace(/(?:https?:\/\/|www\.)\S+/giu,''):value;
+ const compact=prose.replace(/[^\p{L}\p{N}]/gu,'');
+ if(!/\p{L}/u.test(compact)||/^(?:test\d*|тест\d*|qwerty\d*|asdf|йцукен|фыва|(.)\1{3,})$/iu.test(compact)
+   ||(field==='name'&&links.length)||(field==='comment'&&links.length>=3&&(prose.match(/\p{L}/gu)||[]).length<12)){
+  return {company:'Укажите название организации или напишите «Частное лицо».',
+   name:'Укажите, как к вам обращаться.',comment:'Коротко опишите запрос, например «Цена на 2 шт.».'
+  }[field];
+ }
+ return '';
+}
 function checkForm(sending){
  const prompts={company:'Укажите компанию.',name:'Укажите имя.',email:'Укажите электронную почту.',comment:'Добавьте комментарий к запросу.',consent:'Для отправки нужно согласие.'};
  const errors=[];
@@ -39,15 +67,9 @@ function checkForm(sending){
   if(input===consent? sending&&!consent.checked:!/[^\s\p{Cf}]/u.test(value))message=prompts[input.name];
   else if(input.type==='email'&&(input.validity.typeMismatch||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)))message='Проверьте адрес, например name@company.ru.';
   else if(input.name==='name'&&!/\p{L}/u.test(value))message='Введите имя буквами.';
+  else if(sending&&input!==consent)message=quoteFieldIssue(input.name,value);
   if(!message)continue;
-  const error=document.createElement('span');
-  error.textContent=message;
-  error.id=input.id+'-error';
-  error.className='field-error';
-  input.setAttribute('aria-invalid','true');
-  input.setAttribute('aria-describedby',error.id);
-  if(input===consent)input.nextElementSibling.append(error);
-  else input.after(error);
+  fieldError(input,message);
   errors.push(input);
  }
  if(errors.length){errors[0].focus();return false}
