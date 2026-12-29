@@ -29,6 +29,8 @@
 .preview-note{margin-top:14px}
 #consent-text{width:min(100%,650px)}
 #consent-text h2{font-size:22px}
+#consent-text .consent-document,#consent-text .consent-document a{color:#000}
+#consent-text h3{font-size:17px;line-height:1.35;margin:17px 0 8px}
 #consent-text p{font-size:15px;line-height:1.6;margin-bottom:16px}
 @media(max-width:650px){
  #quote{padding:18px 17px}
